@@ -8,11 +8,11 @@
 </head>
 
 <body>
-    <div class="w-full min-h-screen h-full flex">
+    <div class="w-full h-full flex">
         @include('components.sidebar')
-        <div class="w-[80%]">
+        <div class="w-[80%] container ml-[20%]">
             @include('components.navbar')
-            <div class="p-4">
+            <div class="p-4 overflow-y-auto">
                  @yield('system-layout')
             </div>
         </div>

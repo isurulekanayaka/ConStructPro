@@ -2,6 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ClientController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\PasswordResetController;
 
 /*
@@ -29,3 +33,12 @@ Route::get('/forgot-password', [PasswordResetController::class, 'showForgotForm'
 Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])->name('password.email');
 Route::post('/password-reset', [PasswordResetController::class, 'resetPassword'])->name('password.reset');
 Route::post('/password-update', [PasswordResetController::class, 'updatePassword'])->name('password.update');
+
+Route::get('/employees', [EmployeeController::class, 'index'])->name('employees');
+Route::get('/employee/add', [EmployeeController::class, 'create'])->name('employee.add');
+
+Route::get('/clients', [ClientController::class, 'index'])->name('clients');
+
+Route::get('/projects', [ProjectController::class, 'index'])->name('projects');
+
+Route::get('/equipment', [EquipmentController::class, 'index'])->name('equipment');

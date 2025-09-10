@@ -5,6 +5,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @vite('resources/css/app.css')
+
+    <!-- SweetAlert2 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 </head>
 
 <body>
@@ -13,10 +17,29 @@
         <div class="w-[80%] container ml-[20%]">
             @include('components.navbar')
             <div class="p-4 overflow-y-auto">
-                 @yield('system-layout')
+                @yield('system-layout')
             </div>
         </div>
     </div>
+    <!-- SweetAlert2 JavaScript -->
+    <script>
+        // Check if there are any success or error messages in the session
+        @if (session('success'))
+            Swal.fire({
+                title: 'Success!',
+                text: '{{ session('success') }}',
+                icon: 'success',
+                confirmButtonText: 'Okay'
+            });
+        @elseif (session('error'))
+            Swal.fire({
+                title: 'Error!',
+                text: '{{ session('error') }}',
+                icon: 'error',
+                confirmButtonText: 'Okay'
+            });
+        @endif
+    </script>
 </body>
 
 </html>

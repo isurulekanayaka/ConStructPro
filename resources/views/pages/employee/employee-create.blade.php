@@ -11,19 +11,12 @@
 
         <label for="" class="text-lg text-black font-semibold">Add New Employee</label>
     </div>
-    <form action="#" method="POST" class="flex">
+    <form action="{{ route('employee.store') }}" method="POST" enctype="multipart/form-data" class="flex">
         @csrf
         <div class="w-[20%] h-screen flex flex-col items-center mt-10 border-r">
-            <div class="w-full flex justify-center">
-                <!-- Preview image -->
-                <img id="previewImage" src="{{ asset('images/upload.png') }}" alt="Preview"
-                    class="rounded-full w-40 h-40">
-            </div>
-
-            <!-- File input (hidden) -->
-            <input type="file" id="imageInput" hidden accept="image/*">
-
-            <!-- Upload button -->
+            <!-- Preview image -->
+            <img id="previewImage" src="{{ asset('images/upload.png') }}" alt="Preview" class="rounded-full w-40 h-40">
+            <input type="file" id="imageInput" name="profile_img" hidden accept="image/*">
             <button type="button" onclick="document.getElementById('imageInput').click();"
                 class="flex bg-orange-500 rounded-md px-4 gap-2 border h-fit py-2 text-white mt-8">
                 Upload New Photo
@@ -34,12 +27,12 @@
             <!-- Row 1: First + Last Name -->
             <div class="flex w-full gap-10">
                 <div class="flex flex-col w-1/2 gap-2">
-                    <label for="first_name">First Name</label>
-                    <input type="text" id="first_name" name="first_name" class="border px-2 py-1 rounded">
+                    <label for="f_name">First Name</label>
+                    <input type="text" id="f_name" name="f_name" class="border px-2 py-1 rounded">
                 </div>
                 <div class="flex flex-col w-1/2 gap-2">
-                    <label for="last_name">Last Name</label>
-                    <input type="text" id="last_name" name="last_name" class="border px-2 py-1 rounded">
+                    <label for="l_name">Last Name</label>
+                    <input type="text" id="l_name" name="l_name" class="border px-2 py-1 rounded">
                 </div>
             </div>
 
@@ -70,8 +63,8 @@
             <!-- Row 4: NIC No + NIC Address -->
             <div class="flex w-full gap-10">
                 <div class="flex flex-col w-1/2 gap-2">
-                    <label for="nic_no">National Identity Card No.</label>
-                    <input type="text" id="nic_no" name="nic_no" class="border px-2 py-1 rounded">
+                    <label for="nic">National Identity Card No.</label>
+                    <input type="text" id="nic" name="nic" class="border px-2 py-1 rounded">
                 </div>
                 <div class="flex flex-col w-1/2 gap-2">
                     <label for="nic_address">NIC Address</label>
@@ -108,25 +101,25 @@
                 </div>
             </div>
 
-            <!-- Row 7: Image of NIC + Bank Book -->
+            <!-- Row 7: NIC Front + NIC Back Images -->
             <div class="flex w-full gap-10">
                 <div class="flex flex-col w-1/2 gap-2">
-                    <label for="nic_image">Image of NIC</label>
-                    <input type="file" id="nic_image" name="nic_image" class="border px-2 py-1 rounded">
+                    <label for="nic_front_image">NIC Front Image</label>
+                    <input type="file" id="nic_front_image" name="nic_front_image" class="border px-2 py-1 rounded">
                 </div>
                 <div class="flex flex-col w-1/2 gap-2">
-                    <label for="bank_book">Image of Bank Book</label>
-                    <input type="file" id="bank_book" name="bank_book" class="border px-2 py-1 rounded">
+                    <label for="nic_back_image">NIC Back Image</label>
+                    <input type="file" id="nic_back_image" name="nic_back_image" class="border px-2 py-1 rounded">
                 </div>
             </div>
 
             <div class="flex justify-end gap-10">
-                <button type="reset" id="resetBtn"
-                    class="bg-transparent rounded-md px-10 gap-2 border border-black h-fit py-2 text-black mt-8">
+                <button type="reset"
+                    class="bg-transparent rounded-md px-10 border border-black h-fit py-2 text-black mt-8">
                     Reset
                 </button>
                 <button type="submit"
-                    class="bg-orange-500 rounded-md px-10 gap-2 border border-orange-500 h-fit py-2 text-white mt-8">
+                    class="bg-orange-500 rounded-md px-10 border border-orange-500 h-fit py-2 text-white mt-8">
                     Save
                 </button>
             </div>

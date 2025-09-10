@@ -36,6 +36,7 @@ Route::post('/password-update', [PasswordResetController::class, 'updatePassword
 
 Route::get('/employees', [EmployeeController::class, 'index'])->name('employees');
 Route::get('/employee/add', [EmployeeController::class, 'create'])->name('employee.add');
+Route::post('/employee/add', [EmployeeController::class, 'store'])->name('employee.store');
 
 Route::get('/clients', [ClientController::class, 'index'])->name('clients');
 

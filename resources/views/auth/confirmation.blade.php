@@ -19,8 +19,15 @@
                 @endfor
         </div>
 
+        <!-- Hidden field that stores the combined OTP -->
+        <input type="hidden" name="otp" id="otp-value">
+
+        <!-- Keep the email -->
+        <input type="hidden" name="email" value="{{ $email }}">
+
         <div class="flex flex-col mt-4">
-            <a href="#" class="mb-5 text-sm text-gray-600 hover:underline">Didn’t get a code? <span class="text-black font-semibold">Resend Code</span></a>
+            <a href="{{ route('password.email') }}" class="mb-5 text-sm text-gray-600 hover:underline">Didn’t get a
+                code? <span class="text-black font-semibold">Resend Code</span></a>
             <button type="submit"
                 class="text-white bg-orange-500 hover:bg-orange-600 rounded-3xl px-8 py-2 font-semibold shadow-md w-fit">
                 Send
@@ -31,12 +38,12 @@
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             const inputs = document.querySelectorAll(".otp-input");
+            const otpField = document.getElementById("otp-value");
+            const form = document.querySelector("form");
 
             inputs.forEach((input, index) => {
-                input.addEventListener("input", (e) => {
-                    // Allow only numbers
-                    input.value = input.value.replace(/[^0-9]/g, "");
-
+                input.addEventListener("input", () => {
+                    input.value = input.value.replace(/[^0-9]/g, ""); // only numbers
                     if (input.value && index < inputs.length - 1) {
                         inputs[index + 1].focus();
                     }
@@ -47,6 +54,13 @@
                         inputs[index - 1].focus();
                     }
                 });
+            });
+
+            // On form submit, collect OTP digits
+            form.addEventListener("submit", (e) => {
+                let otp = "";
+                inputs.forEach(input => otp += input.value);
+                otpField.value = otp; // set hidden field
             });
         });
     </script>

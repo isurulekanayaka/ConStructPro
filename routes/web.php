@@ -20,8 +20,8 @@ use App\Http\Controllers\PasswordResetController;
 */
 
 Route::get('/', function () {
-    // return redirect()->route('login');
-    return view('layout.system-layout');
+    return redirect()->route('login');
+    // return view('layout.system-layout');
 });
 
 
@@ -31,7 +31,9 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/forgot-password', [PasswordResetController::class, 'showForgotForm'])->name('password.request');
 Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])->name('password.email');
+Route::get('/password-reset', [PasswordResetController::class, 'otpView'])->name('password.otp');
 Route::post('/password-reset', [PasswordResetController::class, 'resetPassword'])->name('password.reset');
+Route::get('/password-reset-form', [PasswordResetController::class, 'resetForm'])->name('password.reset.form');
 Route::post('/password-update', [PasswordResetController::class, 'updatePassword'])->name('password.update');
 
 Route::get('/employees', [EmployeeController::class, 'index'])->name('employees');

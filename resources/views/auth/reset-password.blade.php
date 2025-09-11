@@ -12,8 +12,8 @@
     <form action="{{ route('password.update') }}" method="POST" class="space-y-4">
         @csrf
         <!-- If using Laravel's password reset -->
-        {{-- <input type="hidden" name="token" value="{{ $token }}">
-        <input type="hidden" name="email" value="{{ request()->email }}"> --}}
+        {{-- <input type="hidden" name="token" value="{{ $token }}">--}}
+        <input type="hidden" name="email" value="{{$email}}">
 
         <!-- New Password -->
         <div>

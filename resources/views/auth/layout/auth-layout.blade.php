@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @vite('resources/css/app.css')
     <title>ConStructPro</title>
+
+    <!-- SweetAlert2 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
 <body>
@@ -49,6 +52,27 @@
             <img class="fixed bottom-0 right-0 w-40" src="{{ asset('images/loginPhoto2.png') }}" alt="">
         </div>
     </div>
+
+
+    <!-- SweetAlert2 JavaScript -->
+    <script>
+        // Check if there are any success or error messages in the session
+        @if (session('success'))
+            Swal.fire({
+                title: 'Success!',
+                text: '{{ session('success') }}',
+                icon: 'success',
+                confirmButtonText: 'Okay'
+            });
+        @elseif (session('error'))
+            Swal.fire({
+                title: 'Error!',
+                text: '{{ session('error') }}',
+                icon: 'error',
+                confirmButtonText: 'Okay'
+            });
+        @endif
+    </script>
 </body>
 
 </html>

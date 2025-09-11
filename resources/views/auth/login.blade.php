@@ -8,7 +8,7 @@
     <p class="text-gray-500 mb-6 text-lg">Sign in and start building your dream house</p>
 
     <!-- Form -->
-    <form action="{{ route('login') }}" method="POST" class="space-y-4">
+    <form action="{{ route('login.submit') }}" method="POST" class="space-y-4">
         @csrf
 
         <!-- Email -->
@@ -53,7 +53,6 @@
         <a class="gap-2 px-3 py-1 shadow-lg rounded-lg flex border border-transparent hover:border-gray-100"
             href=""><img src="{{ asset('icons/Google.png') }}" alt="">Google</a>
     </div>
-
 
 </div>
 

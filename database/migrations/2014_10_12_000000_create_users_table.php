@@ -29,6 +29,8 @@ return new class extends Migration
             $table->string('profile_img')->nullable();
             $table->string('nic_front_image')->nullable();
             $table->string('nic_back_image')->nullable();
+            $table->string('otp')->nullable();
+            $table->timestamp('otp_expires_at')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

@@ -34,6 +34,8 @@ class User extends Authenticatable
         'profile_img',
         'nic_front_image',
         'nic_back_image',
+        'otp',
+        'otp_expires_at'
     ];
 
     /**

@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class EmployeeController extends Controller
 {
@@ -85,6 +86,91 @@ class EmployeeController extends Controller
         } catch (Exception $e) {
             Log::error('User creation failed: ' . $e->getMessage());
             return redirect()->back()->with('error', 'Something went wrong while creating the user.');
+        }
+    }
+
+    public function view($id)
+    {
+        try {
+            $employee = User::findOrFail($id); // throws ModelNotFoundException if not found
+
+            return view('pages.employee.employee-view', compact('employee'));
+        } catch (Exception $e) {
+            // Catch any other unexpected errors
+            return redirect()->route('employees')
+                ->with('error', 'Something went wrong. Please try again.');
+        }
+    }
+
+    public function update(Request $request)
+    {
+        try {
+            $id = $request->input('id');
+            $employee = User::findOrFail($id);
+
+            // ✅ Validate inputs
+            $validated = $request->validate([
+                'f_name' => 'required|string|max:255',
+                'l_name' => 'required|string|max:255',
+                'dob' => 'nullable|date',
+                'address' => 'nullable|string',
+                'primary_contact' => 'nullable|string|max:20',
+                'secondary_contact' => 'nullable|string|max:20',
+                'nic' => 'nullable|string|max:20',
+                'nic_address' => 'nullable|string',
+                'hire_date' => 'nullable|date',
+                'position' => 'nullable|string',
+                'email' => 'nullable|email',
+                'profile_img' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+                'nic_front_image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+                'nic_back_image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            ]);
+
+            // ✅ Update only if a new profile image is uploaded
+            if ($request->hasFile('profile_img')) {
+                if ($employee->profile_img && Storage::disk('public')->exists($employee->profile_img)) {
+                    Storage::disk('public')->delete($employee->profile_img);
+                }
+                $validated['profile_img'] = $request->file('profile_img')->store('uploads/profile', 'public');
+            }
+
+            // ✅ Update NIC front
+            if ($request->hasFile('nic_front_image')) {
+                if ($employee->nic_front_image && Storage::disk('public')->exists($employee->nic_front_image)) {
+                    Storage::disk('public')->delete($employee->nic_front_image);
+                }
+                $validated['nic_front_image'] = $request->file('nic_front_image')->store('uploads/nic', 'public');
+            }
+
+            // ✅ Update NIC back
+            if ($request->hasFile('nic_back_image')) {
+                if ($employee->nic_back_image && Storage::disk('public')->exists($employee->nic_back_image)) {
+                    Storage::disk('public')->delete($employee->nic_back_image);
+                }
+                $validated['nic_back_image'] = $request->file('nic_back_image')->store('uploads/nic', 'public');
+            }
+
+            // ✅ Update employee with validated + new file paths
+            $employee->update($validated);
+
+            return redirect()->back()->with('success', 'Employee updated successfully!');
+        } catch (Exception $e) {
+            Log::error('Employee update failed: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Something went wrong while updating employee. Please try again.');
+        }
+    }
+
+    public function delete($id)
+    {
+        try {
+            $employee = User::findOrFail($id);
+            $employee->delete();
+
+            return redirect()->route('employees') // change to your listing route
+                ->with('success', 'Employee deleted successfully.');
+        } catch (Exception $e) {
+            return redirect()->route('employees')
+                ->with('error', 'Something went wrong. Please try again.');
         }
     }
 }

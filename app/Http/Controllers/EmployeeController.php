@@ -29,8 +29,15 @@ class EmployeeController extends Controller
         $sort = $request->get('sort', 'desc'); // default: desc
         $employees = $employees->orderBy('f_name', $sort)->paginate(10);
 
-        return view('pages.employee.employee', compact('employees'));
+        // ✅ Count employees by position
+        $positionCounts = User::select('position', \DB::raw('COUNT(*) as count'))
+            ->whereIn('position', ['admin', 'quality_supervisor', 'supervisor'])
+            ->groupBy('position')
+            ->pluck('count', 'position'); // returns: ['admin' => 5, 'quality_supervisor' => 8, 'supervisor' => 12]
+
+        return view('pages.employee.employee', compact('employees', 'positionCounts'));
     }
+
 
 
     public function create()

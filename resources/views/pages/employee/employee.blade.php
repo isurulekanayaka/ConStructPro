@@ -7,19 +7,19 @@
         <!-- Admin Users -->
         <div class="p-4 w-1/4 bg-[#fef4ef] rounded-xl shadow hover:shadow-md transition cursor-pointer">
             <h3 class="text-sm font-semibold text-gray-700">Admin Users</h3>
-            <p class="text-xs text-gray-500 mt-1">3 Members</p>
+            <p class="text-xs text-gray-500 mt-1">{{ $positionCounts['admin'] ?? 0 }} Members</p>
         </div>
 
         <!-- Surveyors -->
         <div class="p-4 w-1/4 bg-[#ededed] rounded-xl shadow hover:shadow-md transition cursor-pointer">
             <h3 class="text-sm font-semibold text-gray-700">Surveyors</h3>
-            <p class="text-xs text-gray-500 mt-1">3 Members</p>
+            <p class="text-xs text-gray-500 mt-1">{{ $positionCounts['supervisor'] ?? 0 }} Members</p>
         </div>
 
         <!-- Quantity Supervisors -->
         <div class="p-4 w-1/4 bg-[#fef4ef] rounded-xl shadow hover:shadow-md transition cursor-pointer">
             <h3 class="text-sm font-semibold text-gray-700">Quantity Supervisors</h3>
-            <p class="text-xs text-gray-500 mt-1">3 Members</p>
+            <p class="text-xs text-gray-500 mt-1">{{ $positionCounts['quality_supervisor'] ?? 0 }} Members</p>
         </div>
         <div class="w-1/4 h-5 bg-transparent"></div>
     </div>

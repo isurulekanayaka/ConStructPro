@@ -44,6 +44,11 @@ Route::get('/employee/view/{id}', [EmployeeController::class, 'view'])->name('em
 Route::get('/employee/delete/{id}', [EmployeeController::class, 'delete'])->name('employee.delete');
 
 Route::get('/clients', [ClientController::class, 'index'])->name('clients');
+Route::get('/client/add', [ClientController::class, 'create'])->name('client.add');
+Route::post('/client/add', [ClientController::class, 'store'])->name('client.store');
+Route::get('/client/view/{id}', [ClientController::class, 'view'])->name('client.view');
+Route::post('/client/update', [ClientController::class, 'update'])->name('client.update');
+Route::get('/client/delete/{id}', [ClientController::class, 'delete'])->name('client.delete');
 
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects');
 

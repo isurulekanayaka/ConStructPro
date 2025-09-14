@@ -17,7 +17,7 @@
                 <!-- Preview image -->
                 <button type="button" onclick="document.getElementById('imageInput').click();" class="flex gap-2 h-fit">
                     <img id="previewImage"
-                        src="{{ $employee->profile_img ? asset('storage/' . $employee->profile_img) : asset('images/default.png') }}"
+                        src="{{ $employee->profile_img ? asset('storage/' . $employee->profile_img) : asset('images/upload.png') }}"
                         alt="{{$employee->profile_img}}" class="rounded-full w-40 h-40">
                 </button>
                 <input type="file" id="imageInput" name="profile_img" hidden accept="image/*">

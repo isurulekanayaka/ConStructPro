@@ -57,6 +57,37 @@ class EquipmentController extends Controller
         }
     }
 
+    public function updateName(Request $request, $id)
+    {
+        try {
+            $request->validate([
+                'name' => 'required|string|max:255'
+            ]);
+
+            $equipment = EquipmentName::findOrFail($id);
+            $equipment->update([
+                'name' => $request->name
+            ]);
+
+            return redirect()->back()->with('success', 'Equipment updated successfully.');
+        } catch (Exception $e) {
+            return redirect()->back()
+                ->with('error', 'Something went wrong while updating the equipment. Please try again.');
+        }
+    }
+
+    public function nameDelete($id)
+    {
+        try {
+            $equipment = EquipmentName::findOrFail($id);
+            $equipment->delete();
+
+            return redirect()->back()->with('success', 'Equipment deleted successfully.');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Failed to delete equipment.');
+        }
+    }
+
     public function create()
     {
         $names = EquipmentName::get();
@@ -109,7 +140,7 @@ class EquipmentController extends Controller
 
             $names = EquipmentName::get();
 
-            return view('pages.equipment.equipment-view', compact('equipment','names'));
+            return view('pages.equipment.equipment-view', compact('equipment', 'names'));
         } catch (Exception $e) {
             // Catch any other unexpected errors
             return redirect()->route('equipments')
@@ -176,5 +207,22 @@ class EquipmentController extends Controller
             return redirect()->route('equipments')
                 ->with('error', 'Something went wrong. Please try again.');
         }
+    }
+
+    public function nameList(Request $request)
+    {
+        $nameLists = EquipmentName::query();
+
+        if ($request->filled('search')) {
+            $nameLists->where(function ($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->search . '%');
+            });
+        }
+
+        // Handle sorting
+        $sort = $request->get('sort', 'desc'); // default: desc
+        $nameLists = $nameLists->orderBy('name', $sort)->paginate(10);
+
+        return view('pages.equipment.equipment-name-list', compact('nameLists'));
     }
 }

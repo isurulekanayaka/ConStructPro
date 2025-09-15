@@ -13,7 +13,7 @@
         @csrf
         <input type="hidden" name="id" value="{{$employee->id}}">
         <div class="flex">
-            <div class="w-[20%] h-screen flex flex-col items-center mt-10 border-r">
+            <div class="w-[20%] flex flex-col items-center mt-10 border-r">
                 <!-- Preview image -->
                 <button type="button" onclick="document.getElementById('imageInput').click();" class="flex gap-2 h-fit">
                     <img id="previewImage"

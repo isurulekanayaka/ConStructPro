@@ -13,7 +13,7 @@
     </div>
     <form action="{{ route('employee.store') }}" method="POST" enctype="multipart/form-data" class="flex">
         @csrf
-        <div class="w-[20%] h-screen flex flex-col items-center mt-10 border-r">
+        <div class="w-[20%] flex flex-col items-center mt-10 border-r">
             <!-- Preview image -->
             <img id="previewImage" src="{{ asset('images/upload.png') }}" alt="Preview" class="rounded-full w-40 h-40">
             <input type="file" id="imageInput" name="profile_img" hidden accept="image/*">

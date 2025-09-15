@@ -13,63 +13,12 @@
         </div>
 
         <div class="flex gap-8">
-            <!-- Button -->
-            <button type="button" onclick="openModal()"
-                class="flex bg-orange-500 rounded-md px-4 gap-2 border h-fit py-2 text-white justify-end">
-                New Name
-            </button>
-
             <!-- Link -->
-            <a href="#"
+            <a href="{{ route('equipment.names') }}"
                 class="flex border-orange-500 rounded-md px-4 gap-2 border h-fit py-2 text-orange-500 justify-end">
                 Name List
             </a>
         </div>
-
-        <!-- Modal -->
-        <div id="equipmentModal"
-            class="fixed inset-0 hidden bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div class="bg-white rounded-xl shadow-lg w-96 p-6 relative">
-                <!-- Close Button -->
-                <button type="button" onclick="closeModal()"
-                    class="absolute top-2 right-2 text-gray-500 hover:text-black">
-                    ✕
-                </button>
-
-                <h2 class="text-lg font-bold mb-4">Add New Equipment</h2>
-
-                <form action="{{ route('equipment.name') }}" method="POST">
-                    @csrf
-                    <div class="mb-4">
-                        <label for="equipmentName" class="block text-sm font-medium text-gray-700">Equipment
-                            Name</label>
-                        <input type="text" id="equipmentName" name="name"
-                            class="w-full mt-1 border border-gray-400 rounded-lg px-3 py-1" />
-                    </div>
-
-                    <div class="flex justify-end gap-3">
-                        <button type="button" onclick="closeModal()"
-                            class="px-4 py-2 rounded-lg border border-gray-300 text-gray-600">
-                            Cancel
-                        </button>
-                        <button type="submit" class="px-4 py-2 rounded-lg bg-orange-500 text-white">
-                            Save
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-
-        <script>
-            function openModal() {
-                document.getElementById('equipmentName').value = "";
-                document.getElementById('equipmentModal').classList.remove('hidden');
-            }
-
-            function closeModal() {
-                document.getElementById('equipmentModal').classList.add('hidden');
-            }
-        </script>
 
     </div>
     <form action="{{ route('equipment.update') }}" method="POST" enctype="multipart/form-data">

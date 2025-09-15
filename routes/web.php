@@ -52,10 +52,13 @@ Route::get('/client/delete/{id}', [ClientController::class, 'delete'])->name('cl
 
 Route::get('/equipment', [EquipmentController::class, 'index'])->name('equipments');
 Route::post('/equipment', [EquipmentController::class, 'addName'])->name('equipment.name');
+Route::post('/equipment-name/update/{id}', [EquipmentController::class, 'updateName'])->name('equipment.name.update');
 Route::get('/equipment/add', [EquipmentController::class, 'create'])->name('equipment.add');
 Route::post('/equipment/add', [EquipmentController::class, 'store'])->name('equipment.store');
 Route::get('/equipment/view/{id}', [EquipmentController::class, 'view'])->name('equipment.view');
 Route::post('/equipment/update', [EquipmentController::class, 'update'])->name('equipment.update');
 Route::get('/equipment/delete/{id}', [EquipmentController::class, 'delete'])->name('equipment.delete');
+Route::get('/equipment/name', [EquipmentController::class, 'nameList'])->name('equipment.names');
+Route::get('/equipment/name/delete/{id}', [EquipmentController::class, 'nameDelete'])->name('equipment.name.delete');
 
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects');

@@ -84,7 +84,7 @@
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Settings</p>
             </a>
-            <a href="#" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+            <a href="{{ route('support') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Support</p>
             </a>

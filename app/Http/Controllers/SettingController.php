@@ -12,4 +12,9 @@ class SettingController extends Controller
         $user = Auth::user(); // Get the currently logged-in user
         return view('pages.setting.setting', compact('user'));
     }
+
+    public function support()
+    {
+        return view('pages.support.support');
+    }
 }

@@ -68,6 +68,7 @@ Route::post('/project/add', [ProjectController::class, 'store'])->name('project.
 
 Route::get('/settings', [SettingController::class, 'index'])->name('settings');
 Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
+Route::get('/support', [SettingController::class, 'support'])->name('support');
 
 // ajax
 Route::get('/clients/{id}', [ClientController::class, 'getClient']);

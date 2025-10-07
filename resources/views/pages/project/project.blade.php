@@ -50,26 +50,25 @@
 <table class="mt-5 w-full border-collapse border">
     <thead class="bg-gray-100 border-b">
         <tr>
-            <th class="px-4 py-2 text-left">ID</th>
-            <th class="px-4 py-2 text-left"> Name</th>
+            <th class="px-4 py-2 text-left">Project Name</th>
+            <th class="px-4 py-2 text-left"> Client Name</th>
+            <th class="px-4 py-2 text-center">Supervisor</th>
+            <th class="px-4 py-2 text-center">Start Date</th>
+            <th class="px-4 py-2 text-center">End Date</th>
+            <th class="px-4 py-2 text-center">Progress</th>
             <th class="px-4 py-2 text-center">Action</th>
         </tr>
     </thead>
     <tbody>
         @forelse($completes as $complete)
         <tr class="border-b hover:bg-gray-50">
-            <!-- Profile -->
-
-            <!-- ID -->
-            <td class="px-4 py-2 font-medium">
-                {{ $complete->id }}
-            </td>
 
             <!-- Full Name -->
-            <td class="px-4 py-2">
-                {{ $complete->project_name }}
-            </td>
-
+            <td class="px-4 py-2"> {{ $complete->project_name }} </td>
+            <td class="px-4 py-2"> {{ $complete->client->l_name }} </td>
+            <td class="px-4 py-2"> {{ optional($complete->members->first())->l_name ?? '-' }} </td>
+            <td class="px-4 py-2"> {{ $complete->start_date }} </td>
+            <td class="px-4 py-2"> {{ $complete->finish_date }} </td>
             <!-- Action -->
             <td class="px-4 py-2 text-center">
                 <a href="#" class="text-blue-600 hover:underline">View</a>
@@ -78,7 +77,7 @@
         @empty
         <tr>
             <td colspan="7" class="px-4 py-4 text-center text-gray-500">
-                No employees found.
+                No project found.
             </td>
         </tr>
         @endforelse
@@ -119,8 +118,12 @@
 <table class="mt-5 w-full border-collapse border">
     <thead class="bg-gray-100 border-b">
         <tr>
-            <th class="px-4 py-2 text-left">ID</th>
-            <th class="px-4 py-2 text-left"> Name</th>
+            <th class="px-4 py-2 text-left">Project Name</th>
+            <th class="px-4 py-2 text-left"> Client Name</th>
+            <th class="px-4 py-2 text-center">Supervisor</th>
+            <th class="px-4 py-2 text-center">Start Date</th>
+            <th class="px-4 py-2 text-center">End Date</th>
+            <th class="px-4 py-2 text-center">Progress</th>
             <th class="px-4 py-2 text-center">Action</th>
         </tr>
     </thead>
@@ -128,17 +131,14 @@
         @forelse($ongoing as $ongoing)
         <tr class="border-b hover:bg-gray-50">
             <!-- Profile -->
-
-            <!-- ID -->
-            <td class="px-4 py-2 font-medium">
-                {{ $ongoing->id }}
-            </td>
-
-            <!-- Full Name -->
+            <td class="px-4 py-2"> {{ $ongoing->project_name }} </td>
+            <td class="px-4 py-2"> {{ $ongoing->client->l_name }} </td>
+            <td class="px-4 py-2"> {{ optional($ongoing->members->first())->l_name ?? '-' }} </td>
+            <td class="px-4 py-2"> {{ $ongoing->start_date }} </td>
+            <td class="px-4 py-2"> {{ $ongoing->finish_date }} </td>
             <td class="px-4 py-2">
-                {{ $ongoing->project_name }}
+                <progress value="50" max="100" class="w-32 h-2"></progress> 50%
             </td>
-
             <!-- Action -->
             <td class="px-4 py-2 text-center">
                 <a href="#" class="text-blue-600 hover:underline">View</a>
@@ -147,7 +147,7 @@
         @empty
         <tr>
             <td colspan="7" class="px-4 py-4 text-center text-gray-500">
-                No employees found.
+                No project found.
             </td>
         </tr>
         @endforelse
@@ -188,8 +188,12 @@
 <table class="mt-5 w-full border-collapse border">
     <thead class="bg-gray-100 border-b">
         <tr>
-            <th class="px-4 py-2 text-left">ID</th>
-            <th class="px-4 py-2 text-left"> Name</th>
+            <th class="px-4 py-2 text-left">Project Name</th>
+            <th class="px-4 py-2 text-left"> Client Name</th>
+            <th class="px-4 py-2 text-center">Supervisor</th>
+            <th class="px-4 py-2 text-center">Start Date</th>
+            <th class="px-4 py-2 text-center">End Date</th>
+            <th class="px-4 py-2 text-center">Progress</th>
             <th class="px-4 py-2 text-center">Action</th>
         </tr>
     </thead>
@@ -197,17 +201,14 @@
         @forelse($overdue as $overdue)
         <tr class="border-b hover:bg-gray-50">
             <!-- Profile -->
-
-            <!-- ID -->
-            <td class="px-4 py-2 font-medium">
-                {{ $overdue->id }}
-            </td>
-
-            <!-- Full Name -->
+            <td class="px-4 py-2"> {{ $overdue->project_name }} </td>
+            <td class="px-4 py-2"> {{ $overdue->client->l_name }} </td>
+            <td class="px-4 py-2"> {{ optional($overdue->members->first())->l_name ?? '-' }} </td>
+            <td class="px-4 py-2"> {{ $overdue->start_date }} </td>
+            <td class="px-4 py-2"> {{ $overdue->finish_date }} </td>
             <td class="px-4 py-2">
-                {{ $overdue->project_name }}
+                <progress value="50" max="100" class="w-32 h-2"></progress> 50%
             </td>
-
             <!-- Action -->
             <td class="px-4 py-2 text-center">
                 <a href="#" class="text-blue-600 hover:underline">View</a>
@@ -216,7 +217,7 @@
         @empty
         <tr>
             <td colspan="7" class="px-4 py-4 text-center text-gray-500">
-                No employees found.
+                No project found.
             </td>
         </tr>
         @endforelse

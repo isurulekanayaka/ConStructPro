@@ -17,9 +17,42 @@ use Illuminate\Support\Facades\Storage;
 
 class ProjectController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return view('pages.project.project');
+        $searchComplete = $request->input('complete_search');
+        $searchOngoing  = $request->input('ongoing_search');
+        $searchOverdue  = $request->input('overdue_search');
+
+        $sort = $request->input('sort', 'desc'); // default descending
+
+        // Completed projects
+        $completes = Project::where('status', 'complete')
+            ->when($searchComplete, function ($query, $searchComplete) {
+                $query->where('project_name', 'like', "%{$searchComplete}%");
+            })
+            ->orderBy('created_at', $sort)
+            ->take(5)
+            ->get();
+
+        // Ongoing projects
+        $ongoing = Project::where('status', 'ongoing')
+            ->when($searchOngoing, function ($query, $searchOngoing) {
+                $query->where('project_name', 'like', "%{$searchOngoing}%");
+            })
+            ->orderBy('created_at', $sort)
+            ->take(5)
+            ->get();
+
+        // Overdue projects
+        $overdue = Project::where('status', 'overdue')
+            ->when($searchOverdue, function ($query, $searchOverdue) {
+                $query->where('project_name', 'like', "%{$searchOverdue}%");
+            })
+            ->orderBy('created_at', $sort)
+            ->take(5)
+            ->get();
+
+        return view('pages.project.project', compact('completes', 'ongoing', 'overdue', 'sort', 'searchComplete', 'searchOngoing', 'searchOverdue'));
     }
 
     public function create()

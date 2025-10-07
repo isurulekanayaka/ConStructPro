@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\SettingController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\PasswordResetController;
@@ -65,6 +66,8 @@ Route::get('/projects', [ProjectController::class, 'index'])->name('projects');
 Route::get('/project/add', [ProjectController::class, 'create'])->name('project.add');
 Route::post('/project/add', [ProjectController::class, 'store'])->name('project.store');
 
+Route::get('/settings', [SettingController::class, 'index'])->name('settings');
+Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
 
 // ajax
 Route::get('/clients/{id}', [ClientController::class, 'getClient']);

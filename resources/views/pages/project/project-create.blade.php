@@ -6,7 +6,7 @@
 
     <div class="mr-10 flex gap-8">
         <div class="pb-2 border-b border-gray-300">
-            <a href="{{ route('employees') }}" class="pr-16 pl-2 font-semibold text-sm">Back</a>
+            <a href="{{ route('projects') }}" class="pr-16 pl-2 font-semibold text-sm">Back</a>
         </div>
         <div class="pb-2">
             <h3 class="text-lg text-orange-500 font-semibold">

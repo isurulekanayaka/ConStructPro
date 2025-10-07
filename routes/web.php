@@ -62,3 +62,10 @@ Route::get('/equipment/name', [EquipmentController::class, 'nameList'])->name('e
 Route::get('/equipment/name/delete/{id}', [EquipmentController::class, 'nameDelete'])->name('equipment.name.delete');
 
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects');
+Route::get('/project/add', [ProjectController::class, 'create'])->name('project.add');
+Route::post('/project/add', [ProjectController::class, 'store'])->name('project.store');
+
+
+// ajax
+Route::get('/clients/{id}', [ClientController::class, 'getClient']);
+

@@ -179,4 +179,15 @@ class ClientController extends Controller
                 ->with('error', 'Something went wrong. Please try again.');
         }
     }
+
+    public function getClient($id)
+    {
+        $client = Client::find($id);
+
+        if (!$client) {
+            return response()->json(['error' => 'Client not found'], 404);
+        }
+
+        return response()->json($client);
+    }
 }

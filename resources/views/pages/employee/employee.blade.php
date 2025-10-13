@@ -97,12 +97,12 @@
 
             <!-- Position -->
             <td class="px-4 py-2 capitalize">
-                {{ str_replace('_', ' ', $employee->position) }}
+                {{ str_replace('_', ' ', $employee->user->position) }}
             </td>
 
             <!-- Email -->
             <td class="px-4 py-2">
-                {{ $employee->email }}
+                {{ $employee->user->email }}
             </td>
 
             <!-- Primary Contact -->

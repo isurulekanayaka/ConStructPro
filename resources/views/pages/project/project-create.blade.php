@@ -139,8 +139,8 @@
                                 class="border border-gray-300 px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-400 transition duration-200 ease-in-out">
                                 <option value="">Select a member</option>
                                 @forelse ($members as $member)
-                                <option value="{{ $member->id }}">
-                                    {{ $member->l_name }} — {{ ucfirst(str_replace('_', ' ', $member->position)) }}
+                                <option value="{{ $member->employee->id }}">
+                                    {{ $member->employee->emp_id }} — {{ $member->employee->l_name }} — {{ ucfirst(str_replace('_', ' ', $member->position)) }}
                                 </option>
                                 @empty
                                 <option disabled>No team members found</option>
@@ -438,7 +438,7 @@
                         $('#c-nic').text(data.nic_no || '-');
                         $('#c-address').text(data.address || '-');
                         $('#c-phone').text(data.primary_contact || '-');
-                        $('#c-email').text(data.email || '-');
+                        $('#c-email').text(data.user.email || '-');
 
                         // Update profile image
                         $('#profile-img').attr('src', data.profile_img ? '/storage/' + data.profile_img : '{{ asset("images/default.png") }}');

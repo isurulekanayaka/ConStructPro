@@ -3,12 +3,12 @@
 @section('system-layout')
 
 <div>
-
     <div class="mr-10 flex gap-8">
         <div class="pb-2 border-b border-gray-300">
             <a href="{{ route('employees') }}" class="pr-16 pl-2 font-semibold text-sm">Back</a>
         </div>
     </div>
+
     <form action="{{ route('employee.update') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <input type="hidden" name="id" value="{{$employee->id}}">
@@ -29,7 +29,7 @@
                     <button class="mt-10 py-2 rounded flex items-center justify-center gap-2 text-sm wh" type="button"
                         onclick="openChatModal()">
                         <img class="h-5" src="{{ asset('icons/chat_1.png') }}" alt="">
-                        Chat with {{ ucfirst(str_replace('_', ' ', $employee->position)) }}
+                        Chat with {{ ucfirst(str_replace('_', ' ', $employee->user->position)) }}
                     </button>
                 </div>
             </div>
@@ -102,12 +102,14 @@
                         <label for="position">Position</label>
                         <select id="position" name="position" class="border px-2 py-1 rounded w-full">
                             <option value="">-- Select Position --</option>
-                            <option value="admin" {{ old('position', $employee->position ?? '') == 'admin' ? 'selected'
+                            <option value="admin" {{ old('position', $employee->user->position ?? '') == 'admin' ?
+                                'selected'
                                 : ''
                                 }}>Admin</option>
-                            <option value="quality_supervisor" {{ old('position', $employee->position ?? '') ==
+                            <option value="quality_supervisor" {{ old('position', $employee->user->position ?? '') ==
                                 'quality_supervisor' ? 'selected' : '' }}>Quality Supervisor</option>
-                            <option value="supervisor" {{ old('position', $employee->position ?? '') == 'supervisor' ?
+                            <option value="supervisor" {{ old('position', $employee->user->position ?? '') ==
+                                'supervisor' ?
                                 'selected' : '' }}>Supervisor</option>
                         </select>
                     </div>
@@ -118,7 +120,7 @@
                     <div class="flex flex-col w-1/2 gap-2">
                         <label for="email">Email Address</label>
                         <input type="email" id="email" name="email" class="border px-2 py-1 rounded"
-                            value="{{$employee->email}}">
+                            value="{{$employee->user->email}}">
                     </div>
                     <div class="flex flex-col w-1/2 gap-2">
                         <label for="password">Password</label>
@@ -172,16 +174,13 @@
                         </div>
                         <input type="file" id="nic_back_image" name="nic_back_image" hidden>
                     </div>
-
                 </div>
-
-
             </div>
         </div>
 
         <div class="flex justify-between px-6 mt-10">
             <div>
-                <a href="{{ route('employee.delete', ['id'=>$employee->id]) }}"
+                <a href="{{ route('employee.delete', ['id'=>$employee->user->id]) }}"
                     class="bg-white rounded-md px-5 border border-orange-500 h-fit py-2 text-orange-500 flex justify-between gap-5 whitespace-nowrap">
                     <p>X</p>
                     <p>Delete Account</p>

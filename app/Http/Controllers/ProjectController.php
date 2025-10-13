@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Exception;
 use App\Models\User;
 use App\Models\Client;
+use App\Models\Employee;
 use App\Models\Project;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
@@ -64,6 +65,7 @@ class ProjectController extends Controller
 
     public function store(Request $request)
     {
+        // dd($request);
         // 1️⃣ Validate the request
         $request->validate([
             'project_name' => 'required|string|max:255',
@@ -75,10 +77,10 @@ class ProjectController extends Controller
             'project_size' => 'nullable|numeric',
             'contract_value' => 'nullable|numeric',
             'members' => 'nullable|array',
-            'members.*' => 'exists:users,id',
+            'members.*' => 'exists:employees,id',
             'activities' => 'nullable|array',
             'activities.*' => 'string|max:255',
-            'documents.*' => 'nullable|file', // 10MB max
+            'documents.*' => 'nullable|file',
         ]);
 
         try {
@@ -142,6 +144,7 @@ class ProjectController extends Controller
 
             return redirect()->back()->with('success', 'Project created successfully!');
         } catch (Exception $e) {
+            dd($e);
             DB::rollBack(); // Rollback transaction on error
             Log::error('Project creation failed: ' . $e->getMessage()); // Log the error
 

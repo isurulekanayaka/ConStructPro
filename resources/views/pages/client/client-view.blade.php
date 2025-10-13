@@ -108,7 +108,7 @@
                     <div class="flex flex-col w-1/2 gap-2">
                         <label for="email">Email</label>
                         <input type="email" id="email" name="email" class="border px-2 py-1 rounded"
-                            value="{{ old('email', $client->email) }}">
+                            value="{{ old('email', $client->user->email) }}">
                     </div>
                 </div>
 
@@ -120,8 +120,6 @@
                     $files = [
                     'nic_img' => 'NIC Card',
                     'bank_img' => 'Bank Book',
-                    'agreement' => 'Agreement',
-                    'site_plan' => 'Site Plan'
                     ];
                     @endphp
 
@@ -162,7 +160,7 @@
 
         <div class="flex justify-between px-6 mt-10">
             <div>
-                <a href="{{ route('client.delete', ['id'=>$client->id]) }}"
+                <a href="{{ route('client.delete', ['id'=>$client->user->id]) }}"
                     class="bg-white rounded-md px-5 border border-orange-500 h-fit py-2 text-orange-500 flex justify-between gap-5 whitespace-nowrap">
                     <p>X</p>
                     <p>Delete Account</p>

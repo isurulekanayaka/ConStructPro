@@ -25,10 +25,9 @@ Route::get('/', function () {
     // return view('layout.system-layout');
 });
 
-
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/forgot-password', [PasswordResetController::class, 'showForgotForm'])->name('password.request');
 Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])->name('password.email');
@@ -37,40 +36,41 @@ Route::post('/password-reset', [PasswordResetController::class, 'resetPassword']
 Route::get('/password-reset-form', [PasswordResetController::class, 'resetForm'])->name('password.reset.form');
 Route::post('/password-update', [PasswordResetController::class, 'updatePassword'])->name('password.update');
 
-Route::get('/employees', [EmployeeController::class, 'index'])->name('employees');
-Route::get('/employee/add', [EmployeeController::class, 'create'])->name('employee.add');
-Route::post('/employee/add', [EmployeeController::class, 'store'])->name('employee.store');
-Route::post('/employee/update', [EmployeeController::class, 'update'])->name('employee.update');
-Route::get('/employee/view/{id}', [EmployeeController::class, 'view'])->name('employee.view');
-Route::get('/employee/delete/{id}', [EmployeeController::class, 'delete'])->name('employee.delete');
+Route::middleware(['auth'])->group(function () {
+    Route::get('/employees', [EmployeeController::class, 'index'])->name('employees');
+    Route::get('/employee/add', [EmployeeController::class, 'create'])->name('employee.add');
+    Route::post('/employee/add', [EmployeeController::class, 'store'])->name('employee.store');
+    Route::post('/employee/update', [EmployeeController::class, 'update'])->name('employee.update');
+    Route::get('/employee/view/{id}', [EmployeeController::class, 'view'])->name('employee.view');
+    Route::get('/employee/delete/{id}', [EmployeeController::class, 'delete'])->name('employee.delete');
 
-Route::get('/clients', [ClientController::class, 'index'])->name('clients');
-Route::get('/client/add', [ClientController::class, 'create'])->name('client.add');
-Route::post('/client/add', [ClientController::class, 'store'])->name('client.store');
-Route::get('/client/view/{id}', [ClientController::class, 'view'])->name('client.view');
-Route::post('/client/update', [ClientController::class, 'update'])->name('client.update');
-Route::get('/client/delete/{id}', [ClientController::class, 'delete'])->name('client.delete');
+    Route::get('/clients', [ClientController::class, 'index'])->name('clients');
+    Route::get('/client/add', [ClientController::class, 'create'])->name('client.add');
+    Route::post('/client/add', [ClientController::class, 'store'])->name('client.store');
+    Route::get('/client/view/{id}', [ClientController::class, 'view'])->name('client.view');
+    Route::post('/client/update', [ClientController::class, 'update'])->name('client.update');
+    Route::get('/client/delete/{id}', [ClientController::class, 'delete'])->name('client.delete');
 
-Route::get('/equipment', [EquipmentController::class, 'index'])->name('equipments');
-Route::post('/equipment', [EquipmentController::class, 'addName'])->name('equipment.name');
-Route::post('/equipment-name/update/{id}', [EquipmentController::class, 'updateName'])->name('equipment.name.update');
-Route::get('/equipment/add', [EquipmentController::class, 'create'])->name('equipment.add');
-Route::post('/equipment/add', [EquipmentController::class, 'store'])->name('equipment.store');
-Route::get('/equipment/view/{id}', [EquipmentController::class, 'view'])->name('equipment.view');
-Route::post('/equipment/update', [EquipmentController::class, 'update'])->name('equipment.update');
-Route::get('/equipment/delete/{id}', [EquipmentController::class, 'delete'])->name('equipment.delete');
-Route::get('/equipment/name', [EquipmentController::class, 'nameList'])->name('equipment.names');
-Route::get('/equipment/name/delete/{id}', [EquipmentController::class, 'nameDelete'])->name('equipment.name.delete');
+    Route::get('/equipment', [EquipmentController::class, 'index'])->name('equipments');
+    Route::post('/equipment', [EquipmentController::class, 'addName'])->name('equipment.name');
+    Route::post('/equipment-name/update/{id}', [EquipmentController::class, 'updateName'])->name('equipment.name.update');
+    Route::get('/equipment/add', [EquipmentController::class, 'create'])->name('equipment.add');
+    Route::post('/equipment/add', [EquipmentController::class, 'store'])->name('equipment.store');
+    Route::get('/equipment/view/{id}', [EquipmentController::class, 'view'])->name('equipment.view');
+    Route::post('/equipment/update', [EquipmentController::class, 'update'])->name('equipment.update');
+    Route::get('/equipment/delete/{id}', [EquipmentController::class, 'delete'])->name('equipment.delete');
+    Route::get('/equipment/name', [EquipmentController::class, 'nameList'])->name('equipment.names');
+    Route::get('/equipment/name/delete/{id}', [EquipmentController::class, 'nameDelete'])->name('equipment.name.delete');
 
-Route::get('/projects', [ProjectController::class, 'index'])->name('projects');
-Route::get('/project/add', [ProjectController::class, 'create'])->name('project.add');
-Route::post('/project/add', [ProjectController::class, 'store'])->name('project.store');
-Route::get('/project/view/{id}', [ProjectController::class, 'view'])->name('project.view');
+    Route::get('/projects', [ProjectController::class, 'index'])->name('projects');
+    Route::get('/project/add', [ProjectController::class, 'create'])->name('project.add');
+    Route::post('/project/add', [ProjectController::class, 'store'])->name('project.store');
+    Route::get('/project/view/{id}', [ProjectController::class, 'view'])->name('project.view');
 
-Route::get('/settings', [SettingController::class, 'index'])->name('settings');
-Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
-Route::get('/support', [SettingController::class, 'support'])->name('support');
+    Route::get('/settings', [SettingController::class, 'index'])->name('settings');
+    Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
+    Route::get('/support', [SettingController::class, 'support'])->name('support');
 
-// ajax
-Route::get('/clients/{id}', [ClientController::class, 'getClient']);
-
+    // ajax
+    Route::get('/clients/{id}', [ClientController::class, 'getClient']);
+});

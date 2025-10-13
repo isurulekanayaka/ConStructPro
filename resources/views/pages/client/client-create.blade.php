@@ -101,18 +101,6 @@
                 </div>
             </div>
 
-            <!-- Row 7: NIC Front + NIC Back Images -->
-            <div class="flex w-full gap-10">
-                <div class="flex flex-col w-1/2 gap-2">
-                    <label for="agreement">Agreement</label>
-                    <input type="file" id="agreement" name="agreement" class="border px-2 py-1 rounded">
-                </div>
-                <div class="flex flex-col w-1/2 gap-2">
-                    <label for="site_plan">Site Plan</label>
-                    <input type="file" id="site_plan" name="site_plan" class="border px-2 py-1 rounded">
-                </div>
-            </div>
-
             <div class="flex w-full gap-10">
                 <div class="flex flex-col w-full gap-2">
                     <label for="note">Notes</label>

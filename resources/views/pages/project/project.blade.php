@@ -71,7 +71,7 @@
             <td class="px-4 py-2"> {{ $complete->finish_date }} </td>
             <!-- Action -->
             <td class="px-4 py-2 text-center">
-                <a href="#" class="text-blue-600 hover:underline">View</a>
+                <a href="{{ route('project.view', ['id'=>$complete->id]) }}" class="text-blue-600 hover:underline">View</a>
             </td>
         </tr>
         @empty
@@ -141,7 +141,7 @@
             </td>
             <!-- Action -->
             <td class="px-4 py-2 text-center">
-                <a href="#" class="text-blue-600 hover:underline">View</a>
+                <a href="{{ route('project.view', ['id'=>$ongoing->id]) }}" class="text-blue-600 hover:underline">View</a>
             </td>
         </tr>
         @empty
@@ -211,7 +211,7 @@
             </td>
             <!-- Action -->
             <td class="px-4 py-2 text-center">
-                <a href="#" class="text-blue-600 hover:underline">View</a>
+                <a href="{{ route('project.view', ['id'=>$overdue->id]) }}" class="text-blue-600 hover:underline">View</a>
             </td>
         </tr>
         @empty

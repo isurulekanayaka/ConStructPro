@@ -65,6 +65,7 @@ Route::get('/equipment/name/delete/{id}', [EquipmentController::class, 'nameDele
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects');
 Route::get('/project/add', [ProjectController::class, 'create'])->name('project.add');
 Route::post('/project/add', [ProjectController::class, 'store'])->name('project.store');
+Route::get('/project/view/{id}', [ProjectController::class, 'view'])->name('project.view');
 
 Route::get('/settings', [SettingController::class, 'index'])->name('settings');
 Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');

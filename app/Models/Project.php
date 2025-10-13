@@ -10,6 +10,7 @@ class Project extends Model
     use HasFactory;
 
     protected $fillable = [
+        'project_id',
         'project_name',
         'client_id',
         'project_type',

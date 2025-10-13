@@ -78,14 +78,27 @@ class ProjectController extends Controller
             'members.*' => 'exists:users,id',
             'activities' => 'nullable|array',
             'activities.*' => 'string|max:255',
-            'documents.*' => 'nullable|file|max:10240', // 10MB max
+            'documents.*' => 'nullable|file', // 10MB max
         ]);
 
         try {
             DB::beginTransaction(); // Start transaction
 
-            // 2️⃣ Create the project
+            // Get the last project
+            $lastProject = Project::orderBy('id', 'desc')->first();
+
+            if ($lastProject) {
+                // Extract numeric part and increment
+                $number = (int) str_replace('P', '', $lastProject->project_id) + 1;
+                $projectId = 'P' . str_pad($number, 4, '0', STR_PAD_LEFT); // P0002, P0003...
+            } else {
+                // First project
+                $projectId = 'P0001';
+            }
+
+            // Create project
             $project = Project::create([
+                'project_id' => $projectId,
                 'project_name' => $request->project_name,
                 'client_id' => $request->client_name,
                 'project_type' => $request->project_type,
@@ -134,5 +147,14 @@ class ProjectController extends Controller
 
             return redirect()->back()->with('error', 'Failed to create project. Please try again.');
         }
+    }
+
+    public function view($id)
+    {
+        // Find the project by ID or throw a 404 error if not found
+        $project = Project::findOrFail($id);
+
+        // Return the view and pass the project data
+        return view('pages.project.project-view', compact('project'));
     }
 }

@@ -10,6 +10,7 @@ class Client extends Model
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
         'client_id',
         'nic_no',
         'f_name',
@@ -19,12 +20,15 @@ class Client extends Model
         'gender',
         'primary_contact',
         'secondary_contact',
-        'email',
         'profile_img',
         'nic_img',
         'bank_img',
-        'agreement',
-        'site_plan',
         'note',
     ];
+
+    // Link to user
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

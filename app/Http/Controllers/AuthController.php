@@ -32,4 +32,15 @@ class AuthController extends Controller
         // 3. Failed login
         return back()->with('error', 'Invalid email or password. Please try again.');
     }
+
+    public function logout()
+    {
+        Auth::logout(); // Log out the user
+
+        // Invalidate and regenerate session
+        request()->session()->invalidate();
+        request()->session()->regenerateToken();
+
+        return redirect()->route('login')->with('success', 'You have been logged out successfully.');
+    }
 }

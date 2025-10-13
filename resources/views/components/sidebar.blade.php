@@ -90,7 +90,7 @@
             </a>
         </div>
         <!-- Logout Button -->
-        <a href="#" class="fixed bottom-0 flex gap-2 items-center p-2 hover:bg-[#2a2b2e] rounded">
+        <a href="{{ route('logout') }}" class="fixed bottom-0 flex gap-2 items-center p-2 hover:bg-[#2a2b2e] rounded">
             <img src="{{ asset('icons/Logout.png') }}" alt="">
             <p class="text-orange-500">Logout</p>
         </a>

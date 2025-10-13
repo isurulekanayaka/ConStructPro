@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use App\Models\User;
+use App\Models\Employee;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -14,7 +15,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::create([
+        // ✅ Create user
+        $user = User::create([
+            'position' => 'admin',
+            'email' => 'admin@example.com',
+            'password' => Hash::make('12345678'),
+        ]);
+
+        // ✅ Create employee linked to user
+        Employee::create([
+            'user_id' => $user->id,
             'emp_id' => 'EMP001',
             'f_name' => 'John',
             'l_name' => 'Doe',
@@ -25,9 +35,6 @@ class DatabaseSeeder extends Seeder
             'nic' => '901234567V',
             'nic_address' => 'Colombo, Sri Lanka',
             'hire_date' => '2020-01-01',
-            'position' => 'admin',
-            'email' => 'admin@example.com',
-            'password' => Hash::make('12345678'),
         ]);
     }
 }

@@ -11,7 +11,7 @@ class ProjectMember extends Model
 
     protected $fillable = [
         'project_id',
-        'user_id',
+        'employee_id',
         'status',
     ];
 
@@ -19,7 +19,7 @@ class ProjectMember extends Model
         return $this->belongsTo(Project::class);
     }
 
-    public function user() {
-        return $this->belongsTo(User::class);
+    public function employee() {
+        return $this->belongsTo(Employee::class);
     }
 }

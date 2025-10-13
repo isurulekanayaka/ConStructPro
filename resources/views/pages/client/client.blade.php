@@ -74,7 +74,7 @@
 
             <!-- Email -->
             <td class="px-4 py-2">
-                {{ $client->email }}
+                {{ $client->user->email }}
             </td>
 
             <!-- Primary Contact -->

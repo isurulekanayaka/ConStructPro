@@ -15,6 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('client_id');
 
+            // Link to user
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+
             // General Information
             $table->string('nic_no')->nullable();
             $table->string('f_name')->nullable();
@@ -24,7 +27,6 @@ return new class extends Migration
             $table->enum('gender', ['male', 'female'])->nullable();
             $table->string('primary_contact')->nullable();
             $table->string('secondary_contact')->nullable();
-            $table->string('email')->nullable();
 
             // Profile image
             $table->string('profile_img')->nullable();
@@ -32,8 +34,6 @@ return new class extends Migration
             // Documents & Attachments
             $table->string('nic_img')->nullable();
             $table->string('bank_img')->nullable();
-            $table->string('agreement')->nullable();
-            $table->string('site_plan')->nullable();
 
             // Notes
             $table->text('note')->nullable();

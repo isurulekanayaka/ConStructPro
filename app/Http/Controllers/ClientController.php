@@ -7,9 +7,11 @@ use App\Models\User;
 use App\Models\Client;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use App\Mail\ClientPasswordMail;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
 class ClientController extends Controller
@@ -62,13 +64,18 @@ class ClientController extends Controller
             ]);
 
             // ✅ Create user for client
-            $password = Hash::make(Str::random(8)); // random password
+            $passwordPlain = Str::random(8);
+            $passwordHash = Hash::make($passwordPlain);
+
             $user = User::create([
                 'position' => 'client',
                 'email'    => $validated['email'] ?? null,
-                'password' => $password,
+                'password' => $passwordHash,
             ]);
 
+            if ($user->email) {
+                Mail::to($user->email)->send(new ClientPasswordMail($user->email, $passwordPlain));
+            }
             // ✅ Generate client_id
             $lastClient = Client::latest('id')->first();
             $nextNumber = $lastClient ? ((int) str_replace('CLI_', '', $lastClient->client_id)) + 1 : 1;

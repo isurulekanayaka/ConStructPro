@@ -36,6 +36,8 @@ Route::post('/password-reset', [PasswordResetController::class, 'resetPassword']
 Route::get('/password-reset-form', [PasswordResetController::class, 'resetForm'])->name('password.reset.form');
 Route::post('/password-update', [PasswordResetController::class, 'updatePassword'])->name('password.update');
 
+Route::middleware(['auth', 'check.position:admin,quality_supervisor'])->group(function () {});
+
 Route::middleware(['auth'])->group(function () {
     Route::get('/employees', [EmployeeController::class, 'index'])->name('employees');
     Route::get('/employee/add', [EmployeeController::class, 'create'])->name('employee.add');

@@ -68,7 +68,7 @@
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Bill Of Quantities</p>
             </a>
-            <a href="#" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+            <a href="{{ route('documents') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Documents</p>
             </a>

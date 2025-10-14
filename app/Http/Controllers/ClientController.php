@@ -148,10 +148,31 @@ class ClientController extends Controller
             $client = Client::findOrFail($validated['id']);
             $user = $client->user; // related user
 
-            // ✅ Update user email if provided
+            // ✅ Update user email and send password only if email is new
             if (isset($validated['email'])) {
-                $user->email = $validated['email'];
-                $user->save();
+                if (!$user) {
+                    // Create new user for client
+                    $passwordPlain = Str::random(8);
+                    $user = User::create([
+                        'position' => 'client',
+                        'email'    => $validated['email'],
+                        'password' => Hash::make($passwordPlain),
+                    ]);
+
+                    // Send email with password
+                    Mail::to($user->email)->send(new ClientPasswordMail($user->email, $passwordPlain));
+                } else {
+                    // Only update/reset password if the email has changed
+                    if ($user->email !== $validated['email']) {
+                        $passwordPlain = Str::random(8); // generate new password
+                        $user->email = $validated['email'];
+                        $user->password = Hash::make($passwordPlain); // update password
+                        $user->save();
+
+                        // Send email with new password
+                        Mail::to($user->email)->send(new ClientPasswordMail($user->email, $passwordPlain));
+                    }
+                }
             }
 
             // ✅ Update client fields

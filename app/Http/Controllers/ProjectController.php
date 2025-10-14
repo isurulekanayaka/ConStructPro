@@ -133,9 +133,11 @@ class ProjectController extends Controller
                     $path = $file->storeAs('projects/documents', $fileName, 'public');
 
                     $project->documents()->create([
-                        'document_name' => $originalName,
-                        'document_path' => $path,
-                        'document_type' => $file->extension(),
+                        'document_name'     => $originalName,
+                        'document_path'     => $path,
+                        'document_type'     => $file->extension(),
+                        'document_category' => 'plan',
+                        'created_by'        => auth()->user()->employee->id,
                     ]);
                 }
             }
@@ -144,7 +146,7 @@ class ProjectController extends Controller
 
             return redirect()->back()->with('success', 'Project created successfully!');
         } catch (Exception $e) {
-            dd($e);
+            // dd($e);
             DB::rollBack(); // Rollback transaction on error
             Log::error('Project creation failed: ' . $e->getMessage()); // Log the error
 

@@ -64,7 +64,7 @@
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Equipments</p>
             </a>
-            <a href="#" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+            <a href="{{ route('quantitation') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Bill Of Quantities</p>
             </a>
@@ -76,7 +76,7 @@
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Reports</p>
             </a>
-            <a href="#" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+            <a href="{{ route('notification') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Notifications</p>
             </a>

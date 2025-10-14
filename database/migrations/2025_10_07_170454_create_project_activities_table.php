@@ -9,11 +9,14 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void {
+    public function up(): void
+    {
         Schema::create('project_activities', function (Blueprint $table) {
             $table->id();
             $table->foreignId('project_id')->constrained('projects')->onDelete('cascade');
             $table->string('activity');
+            $table->decimal('price', 10, 2)->nullable();
+            $table->integer('progress')->default(0);
             $table->timestamps();
         });
     }

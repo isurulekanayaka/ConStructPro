@@ -126,6 +126,48 @@
 
 </div>
 
-<div></div>
+<div class="flex gap-5 mt-5">
+    <div class="flex w-1/2 gap-5">
+        <div class="w-[40%] bg-slate-200 p-4 rounded-lg">
+            <p class="font-semibold mb-4 text-lg">Documents</p>
+            @forelse ($project->documents as $document )
+            <div class="flex justify-between">
+                <div>
+                    <p>{{$document->document_name}}</p>
+                </div>
+                <div>
+                    <!-- View -->
+                    <button type="button" onclick="viewimage('{{ asset('storage/' . $document->document_path) }}')">
+                        <img src="{{ asset('icons/View.png') }}" alt="View" class="h-4 w-4">
+                    </button>
 
+                    <!-- Download -->
+                    <button type="button" onclick="viewdownload('{{ asset('storage/' . $document->document_path) }}')">
+                        <img src="{{ asset('icons/download_1.png') }}" alt="Download" class="h-4 w-4">
+                    </button>
+                </div>
+            </div>
+
+            @empty
+
+            @endforelse
+        </div>
+        <div class="w-[60%] bg-slate-200 p-4 rounded-lg">
+        </div>
+    </div>
+    <div></div>
+</div>
+<script>
+    function viewimage(url) {
+        window.open(url, '_blank');
+    }
+    function viewdownload(url) {
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = url.split('/').pop();
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
 @endsection

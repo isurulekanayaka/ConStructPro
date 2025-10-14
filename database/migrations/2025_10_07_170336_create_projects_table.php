@@ -22,6 +22,8 @@ return new class extends Migration
             $table->enum('status', ['complete', 'ongoing', 'overdue'])->default('ongoing');
             $table->decimal('project_size', 10, 2)->nullable();
             $table->decimal('contract_value', 15, 2)->nullable();
+            $table->decimal('estimated_value', 15, 2)->nullable();
+            $table->decimal('actual_value', 15, 2)->nullable();
             $table->timestamps();
         });
     }

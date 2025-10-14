@@ -12,9 +12,12 @@ class ProjectActivity extends Model
     protected $fillable = [
         'project_id',
         'activity',
+        'price',
+        'progress'
     ];
 
-    public function project() {
+    public function project()
+    {
         return $this->belongsTo(Project::class);
     }
 }

@@ -162,4 +162,16 @@ class ProjectController extends Controller
         // Return the view and pass the project data
         return view('pages.project.project-view', compact('project'));
     }
+
+    public function plan($id)
+    {
+        // Find the project by ID or throw a 404 error if not found
+        $project = Project::findOrFail($id);
+
+        // Return the view and pass the project data
+        return view('pages.project.project-plan', compact('project'));
+    }
+
+    public function uploadEstimate(Request $request, $id){}
+
 }

@@ -9,6 +9,7 @@ use App\Http\Controllers\SettingController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\QuantitationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -36,6 +37,11 @@ Route::get('/password-reset', [PasswordResetController::class, 'otpView'])->name
 Route::post('/password-reset', [PasswordResetController::class, 'resetPassword'])->name('password.reset');
 Route::get('/password-reset-form', [PasswordResetController::class, 'resetForm'])->name('password.reset.form');
 Route::post('/password-update', [PasswordResetController::class, 'updatePassword'])->name('password.update');
+
+Route::middleware(['auth', 'check.position:admin,quality_supervisor'])->group(function () {
+    Route::get('/project/plan/{id}', [ProjectController::class, 'plan'])->name('project.plan');
+    Route::post('/projects/{id}/upload-estimate', [ProjectController::class, 'uploadEstimate'])->name('projects.upload_estimate');
+});
 
 Route::middleware(['auth', 'check.position:admin,quality_supervisor'])->group(function () {});
 
@@ -77,9 +83,13 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/documents/view/{id}', [DocumentController::class, 'view'])->name('document.view');
     Route::post('/documents/update', [DocumentController::class, 'update'])->name('document.update');
 
+    Route::get('quantitation', [QuantitationController::class, 'index'])->name('quantitation');
+    Route::get('/quantitation/view/{id}', [QuantitationController::class, 'view'])->name('quantitation.view');
+
     Route::get('/settings', [SettingController::class, 'index'])->name('settings');
     Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
     Route::get('/support', [SettingController::class, 'support'])->name('support');
+    Route::get('/notification', [SettingController::class, 'notification'])->name('notification');
 
     // ajax
     Route::get('/clients/{id}', [ClientController::class, 'getClient']);

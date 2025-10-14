@@ -93,11 +93,11 @@
                         <label for="position">Position</label>
                         <select id="position" name="position" class="border px-2 py-1 rounded w-full" disabled>
                             <option value="">-- Select Position --</option>
-                            <option value="admin" {{ old('position', $user->position ?? '') == 'admin' ? 'selected' : ''
+                            <option value="admin" {{ old('position', $user->user->position ?? '') == 'admin' ? 'selected' : ''
                                 }}>Admin</option>
-                            <option value="quality_supervisor" {{ old('position', $user->position ?? '') ==
+                            <option value="quality_supervisor" {{ old('position', $user->user->position ?? '') ==
                                 'quality_supervisor' ? 'selected' : '' }}>Quality Supervisor</option>
-                            <option value="supervisor" {{ old('position', $user->position ?? '') == 'supervisor' ?
+                            <option value="supervisor" {{ old('position', $user->user->position ?? '') == 'supervisor' ?
                                 'selected' : '' }}>Supervisor</option>
                         </select>
 
@@ -110,7 +110,7 @@
                     <div class="flex flex-col w-1/2 gap-2 border px-2 py-3 rounded-lg">
                         <label for="email">Email Address</label>
                         <input type="email" id="email" name="email" class="border px-2 py-1 rounded"
-                            value="{{$user->email}}">
+                            value="{{$user->user->email}}">
                     </div>
                     <div class="flex flex-col w-1/2 gap-2 border px-2 py-3 rounded-lg">
                         <label for="password">Password</label>
@@ -123,7 +123,7 @@
 
         <div class="flex justify-between px-6 mt-10">
             <div>
-                <a href="{{ route('employee.delete', ['id'=>$user->id]) }}"
+                <a href="{{ route('employee.delete', ['id'=>$user->user->id]) }}"
                     class="bg-white rounded-md px-5 border border-orange-500 h-fit py-2 text-orange-500 flex justify-between gap-5 whitespace-nowrap">
                     <p>X</p>
                     <p>Delete Account</p>

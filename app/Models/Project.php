@@ -19,6 +19,8 @@ class Project extends Model
         'finish_date',
         'project_size',
         'contract_value',
+        'estimated_value',
+        'actual_value',
         'status'
     ];
 

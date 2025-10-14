@@ -38,4 +38,9 @@ class Employee extends Model
     {
         return $this->hasMany(Client::class);
     }
+
+    public function createdDocuments()
+    {
+        return $this->hasMany(ProjectDocument::class, 'created_by');
+    }
 }

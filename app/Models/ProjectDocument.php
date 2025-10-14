@@ -11,12 +11,20 @@ class ProjectDocument extends Model
 
     protected $fillable = [
         'project_id',
+        'created_by',
         'document_name',
         'document_path',
         'document_type',
+        'document_category',
     ];
 
-    public function project() {
+    public function project()
+    {
         return $this->belongsTo(Project::class);
+    }
+
+    public function creator()
+    {
+        return $this->belongsTo(Employee::class, 'created_by');
     }
 }

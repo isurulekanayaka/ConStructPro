@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\EmployeeController;
@@ -68,6 +69,13 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/project/add', [ProjectController::class, 'create'])->name('project.add');
     Route::post('/project/add', [ProjectController::class, 'store'])->name('project.store');
     Route::get('/project/view/{id}', [ProjectController::class, 'view'])->name('project.view');
+
+    Route::get('/documents', [DocumentController::class, 'index'])->name('documents');
+    Route::get('/document/add', [DocumentController::class, 'create'])->name('document.add');
+    Route::post('/document/add', [DocumentController::class, 'store'])->name('document.store');
+    Route::get('/documents/{id}', [DocumentController::class, 'delete'])->name('document.delete');
+    Route::get('/documents/view/{id}', [DocumentController::class, 'view'])->name('document.view');
+    Route::post('/documents/update', [DocumentController::class, 'update'])->name('document.update');
 
     Route::get('/settings', [SettingController::class, 'index'])->name('settings');
     Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');

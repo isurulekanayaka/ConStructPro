@@ -13,6 +13,7 @@ class ProjectActivity extends Model
         'project_id',
         'activity',
         'price',
+        'actual_price',
         'progress'
     ];
 

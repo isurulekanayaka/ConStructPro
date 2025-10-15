@@ -5,16 +5,18 @@ namespace App\Http\Controllers;
 use Exception;
 use App\Models\User;
 use App\Models\Client;
-use App\Models\Employee;
 use App\Models\Project;
+use App\Models\Employee;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\ProjectMember;
 use App\Models\ProjectActivity;
 use App\Models\ProjectDocument;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use PhpOffice\PhpSpreadsheet\IOFactory;
 
 class ProjectController extends Controller
 {
@@ -172,6 +174,158 @@ class ProjectController extends Controller
         return view('pages.project.project-plan', compact('project'));
     }
 
-    public function uploadEstimate(Request $request, $id){}
+    public function uploadEstimate(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|exists:projects,id',
+            'estimate_file' => 'required|file|mimes:xlsx,xls'
+        ]);
 
+        $user = auth()->user()->employee;
+
+        //  Find project with activities
+        $project = Project::with('activities')->findOrFail($request->id);
+
+        //  Reset all activity prices to 0
+        foreach ($project->activities as $activity) {
+            $activity->update(['price' => 0]);
+        }
+
+        //  Save uploaded file
+        $file = $request->file('estimate_file');
+        $fileName = 'estimate_' . $project->id . '_' . time() . '.' . $file->getClientOriginalExtension();
+        $filePath = $file->storeAs('public/projects/documents', $fileName); // storage/app/public/projects/documents
+
+        //  Read Excel
+        $spreadsheet = IOFactory::load($file->getRealPath());
+        $sheet = $spreadsheet->getActiveSheet();
+        $rows = $sheet->toArray();
+
+        $total = 0;
+
+        //  Skip header and process each row
+        //  Skip first 13 rows and process each row starting from row 14
+        foreach (array_slice($rows, 13) as $row) {
+            $activityName = trim($row[0] ?? '');
+            $price = (float) ($row[1] ?? 0);
+
+            if ($activityName === '') continue;
+
+            //  Find matching activity in this project
+            $activity = $project->activities->firstWhere('activity', $activityName);
+
+            if ($activity) {
+                $activity->update(['price' => $price]);
+                $total += $price;
+            } else {
+                Log::info("Activity not found for project {$project->id}: {$activityName}");
+            }
+        }
+
+        //  Update project's estimated value
+        $project->update([
+            'estimated_value' => $total,
+        ]);
+
+        //  Check if estimated document exists
+        $doc = $project->documents()->where('document_category', 'estimated')->first();
+
+        if ($doc) {
+            // Update existing document
+            $doc->update([
+                'created_by' => $user->id,
+                'document_name' => 'Project Estimated',
+                'document_path' => 'projects/documents/' . $fileName,
+                'document_type' => $file->getClientOriginalExtension(),
+            ]);
+        } else {
+            // Create new document
+            $project->documents()->create([
+                'created_by' => $user->id,
+                'document_name' => 'Project Estimated',
+                'document_path' => 'projects/documents/' . $fileName,
+                'document_type' => $file->getClientOriginalExtension(),
+                'document_category' => 'estimated',
+            ]);
+        }
+
+        return back()->with('success', "Estimate uploaded successfully! Total updated: $total");
+    }
+
+    public function uploadExpenses(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|exists:projects,id',
+            'expenses_file' => 'required|file|mimes:xlsx,xls',
+        ]);
+
+        try {
+            DB::beginTransaction();
+
+            $user = auth()->user()->employee;
+
+            // 🔹 Find project with activities
+            $project = Project::with('activities')->findOrFail($request->id);
+
+            // 🔹 Save uploaded file
+            $file = $request->file('expenses_file');
+            $fileName = 'expenses_' . $project->id . '_' . time() . '.' . $file->getClientOriginalExtension();
+            $filePath = $file->storeAs('public/projects/documents', $fileName);
+
+            // 🔹 Read Excel file
+            $spreadsheet = IOFactory::load($file->getRealPath());
+            $sheet = $spreadsheet->getActiveSheet();
+            $rows = $sheet->toArray();
+
+            $totalSpent = 0;
+
+            // 🔹 Skip the first 13 rows and process from row 14 onward
+            foreach (array_slice($rows, 13) as $row) {
+                $activityName = trim($row[0] ?? '');
+                $spentAmount  = (float) ($row[1] ?? 0);
+
+                if ($activityName === '' || $spentAmount <= 0) continue;
+
+                // 🔹 Find matching activity
+                $activity = $project->activities->firstWhere('activity', $activityName);
+
+                if ($activity) {
+                    $activity->update([
+                        'actual_price' => $activity->actual_price + $spentAmount,
+                    ]);
+                    $totalSpent += $spentAmount;
+                } else {
+                    Log::warning("Expense upload skipped: Activity not found for project {$project->id}: {$activityName}");
+                }
+            }
+
+            // 🔹 Update project's total actual_value
+            $project->update([
+                'actual_value' => ($project->actual_value ?? 0) + $totalSpent,
+            ]);
+
+            // 🔹 Create document record
+            $project->documents()->create([
+                'created_by'        => $user->id,
+                'document_name'     => 'Project Expenses ' . Carbon::today()->format('ymd'),
+                'document_path'     => 'projects/documents/' . $fileName,
+                'document_type'     => $file->getClientOriginalExtension(),
+                'document_category' => 'actual',
+            ]);
+
+            DB::commit();
+
+            return back()->with('success', "Expenses uploaded successfully! Total added: " . number_format($totalSpent, 2));
+        } catch (Exception $e) {
+            DB::rollBack();
+
+            Log::error('Expense upload failed', [
+                'error' => $e->getMessage(),
+                'file' => $request->file('expenses_file')?->getClientOriginalName(),
+                'project_id' => $request->id ?? 'unknown',
+            ]);
+
+            return back()->with('error', 'Failed to upload expenses. Please check your Excel file or try again later.');
+        }
+    }
 }

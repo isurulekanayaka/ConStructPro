@@ -15,7 +15,15 @@ class QuantitationController extends Controller
 
     public function view($id)
     {
+        // ✅ Find project or fail if not found
         $project = Project::findOrFail($id);
-        return view('pages.quantitation.quantitation-view',compact('project'));
+
+        // ✅ Fetch the estimated document
+        $expected = $project->documents()
+            ->where('document_category', 'estimated')
+            ->first();
+
+        // ✅ Pass both variables to the view
+        return view('pages.quantitation.quantitation-view', compact('project', 'expected'));
     }
 }

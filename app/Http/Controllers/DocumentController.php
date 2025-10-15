@@ -17,19 +17,25 @@ class DocumentController extends Controller
     {
         $documents = ProjectDocument::query();
 
-        // Search by document name
+        // 🔹 Search by document name
         if ($request->filled('search')) {
             $documents->where('document_name', 'like', '%' . $request->search . '%');
         }
 
-        // Handle sorting
+        // 🔹 Filter by project name
+        if ($request->filled('project_name')) {
+            $projectName = $request->project_name;
+            $documents->whereHas('project', function ($q) use ($projectName) {
+                $q->where('project_name', 'like', '%' . $projectName . '%');
+            });
+        }
+
+        // 🔹 Handle sorting
         $sort = $request->get('sort', 'desc'); // default: desc
         $documents = $documents->orderBy('created_at', $sort)->paginate(10);
 
-        // 1️⃣ Total documents
+        // 🔹 Stats
         $totalDocuments = ProjectDocument::count();
-
-        // 2️⃣ Documents uploaded this week
         $startOfWeek = now()->startOfWeek(); // Monday
         $endOfWeek = now()->endOfWeek();     // Sunday
         $documentsThisWeek = ProjectDocument::whereBetween('created_at', [$startOfWeek, $endOfWeek])->count();
@@ -37,9 +43,10 @@ class DocumentController extends Controller
         return view('pages.document.document', compact(
             'documents',
             'totalDocuments',
-            'documentsThisWeek',
+            'documentsThisWeek'
         ));
     }
+
 
     public function create()
     {

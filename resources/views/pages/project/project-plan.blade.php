@@ -125,10 +125,11 @@
                 Upload Estimate
             </p>
 
-            <form action="{{ route('projects.upload_estimate', $project->id) }}" method="POST" enctype="multipart/form-data" class="flex flex-col sm:flex-row gap-4 mt-3">
+            <form action="{{ route('projects.upload_estimate') }}" method="POST" enctype="multipart/form-data" class="flex flex-col sm:flex-row gap-4 mt-3">
                 @csrf
 
                 <div class="flex-1">
+                    <input type="hidden" id="id" name="id" value="{{$project->id}}">
                     <input type="file" id="estimate_file" name="estimate_file"
                         class="w-full border border-gray-300 px-3 py-2 rounded-md focus:ring-2 focus:ring-orange-400 focus:outline-none"
                         required>

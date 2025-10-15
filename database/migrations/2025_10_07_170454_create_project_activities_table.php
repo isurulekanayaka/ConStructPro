@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('project_id')->constrained('projects')->onDelete('cascade');
             $table->string('activity');
             $table->decimal('price', 10, 2)->nullable();
+            $table->decimal('actual_price', 10, 2)->nullable();
             $table->integer('progress')->default(0);
             $table->timestamps();
         });

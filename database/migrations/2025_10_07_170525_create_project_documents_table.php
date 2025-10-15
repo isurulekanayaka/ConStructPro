@@ -30,7 +30,9 @@ return new class extends Migration
                 'invoice',
                 'permit',
                 'drawing',
-                'specification'
+                'specification',
+                'estimated',
+                'actual'
             ])->default('plan');
 
             $table->string('document_type')->nullable();

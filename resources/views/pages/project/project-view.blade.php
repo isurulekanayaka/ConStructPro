@@ -130,12 +130,18 @@
     <div class="flex w-1/2 gap-5">
         <div class="w-[40%] bg-slate-200 p-4 rounded-lg">
             <p class="font-semibold mb-4 text-lg">Documents</p>
-            @forelse ($project->documents as $document )
-            <div class="flex justify-between">
+
+            @php
+            $maxDisplay = 3;
+            $totalDocs = $project->documents->count();
+            @endphp
+
+            @forelse ($project->documents->take($maxDisplay) as $document)
+            <div class="flex justify-between mb-2">
                 <div>
-                    <p>{{$document->document_name}}</p>
+                    <p>{{ $document->document_name }}</p>
                 </div>
-                <div>
+                <div class="flex gap-2">
                     <!-- View -->
                     <button type="button" onclick="viewimage('{{ asset('storage/' . $document->document_path) }}')">
                         <img src="{{ asset('icons/View.png') }}" alt="View" class="h-4 w-4">
@@ -147,11 +153,26 @@
                     </button>
                 </div>
             </div>
-
             @empty
-
+            <p class="text-gray-500">No documents available.</p>
             @endforelse
+
+            @if ($totalDocs > $maxDisplay)
+            <div class="mt-2">
+                <form method="GET" action="{{ route('documents') }}"
+                    class="flex items-center bg-transparent rounded-md px-4 gap-2 border h-fit py-1">
+                    @csrf
+                    <input type="hidden" name="project_name"
+                        class="w-full bg-transparent outline-none placeholder:text-gray-400"
+                        placeholder="Search documents" value="{{$project->project_name}}">
+                    <button class="text-blue-600 hover:underline">
+                        View More...
+                    </button>
+                </form>
+            </div>
+            @endif
         </div>
+
         <div class="w-[60%] bg-slate-200 p-4 rounded-lg">
         </div>
     </div>

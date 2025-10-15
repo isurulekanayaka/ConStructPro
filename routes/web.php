@@ -40,7 +40,7 @@ Route::post('/password-update', [PasswordResetController::class, 'updatePassword
 
 Route::middleware(['auth', 'check.position:admin,quality_supervisor'])->group(function () {
     Route::get('/project/plan/{id}', [ProjectController::class, 'plan'])->name('project.plan');
-    Route::post('/projects/{id}/upload-estimate', [ProjectController::class, 'uploadEstimate'])->name('projects.upload_estimate');
+    Route::post('/projects/upload-estimate', [ProjectController::class, 'uploadEstimate'])->name('projects.upload_estimate');
 });
 
 Route::middleware(['auth', 'check.position:admin,quality_supervisor'])->group(function () {});
@@ -75,6 +75,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/project/add', [ProjectController::class, 'create'])->name('project.add');
     Route::post('/project/add', [ProjectController::class, 'store'])->name('project.store');
     Route::get('/project/view/{id}', [ProjectController::class, 'view'])->name('project.view');
+    Route::post('/projects/upload-expenses', [ProjectController::class, 'uploadExpenses'])->name('projects.upload_expenses');
 
     Route::get('/documents', [DocumentController::class, 'index'])->name('documents');
     Route::get('/document/add', [DocumentController::class, 'create'])->name('document.add');

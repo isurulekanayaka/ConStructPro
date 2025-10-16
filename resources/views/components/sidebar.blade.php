@@ -44,7 +44,14 @@
     <!-- Menu Items -->
     <div class="mt-8 flex flex-col space-y-1 overflow-y-auto thin-scrollbar flex-1 pr-1">
         <div class="flex flex-col space-y-1 flex-1 pr-1 whitespace-nowrap">
-            <a href="#" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+
+            @php
+            $position = auth()->user()->position ?? null;
+            @endphp
+
+            {{-- admin --}}
+            @if ($position === 'admin')
+            <a href="{{ route('admin.dashboard') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Dashboard</p>
             </a>
@@ -63,8 +70,7 @@
             <a href="{{ route('equipments') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Equipments</p>
-            </a>
-            <a href="{{ route('quantitation') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+            </a><a href="{{ route('quantitation') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Bill Of Quantities</p>
             </a>
@@ -76,6 +82,33 @@
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Reports</p>
             </a>
+
+            {{-- supervisor --}}
+            @elseif ($position === 'supervisor')
+            <a href="{{ route('supervisor.dashboard') }}"
+                class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+                <p>Dashboard</p>
+            </a>
+            <a href="{{ route('equipments') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+                <p>Projects</p>
+            </a>
+            <a href="{{ route('equipments') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+                <p>Equipments</p>
+            </a>
+
+            {{-- quality_supervisor --}}
+            @elseif ($position === 'quality_supervisor')
+            <a href="{{ route('quality_supervisor.dashboard') }}"
+                class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+                <p>Dashboard</p>
+            </a>
+            @endif
+
+
             <a href="{{ route('notification') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Notifications</p>

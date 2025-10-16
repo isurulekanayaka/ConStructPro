@@ -71,7 +71,8 @@
             <td class="px-4 py-2"> {{ $complete->finish_date }} </td>
             <!-- Action -->
             <td class="px-4 py-2 text-center">
-                <a href="{{ route('project.view', ['id'=>$complete->id]) }}" class="text-blue-600 hover:underline">View</a>
+                <a href="{{ route('project.view', ['id'=>$complete->id]) }}"
+                    class="text-blue-600 hover:underline">View</a>
             </td>
         </tr>
         @empty
@@ -129,6 +130,15 @@
     </thead>
     <tbody>
         @forelse($ongoing as $ongoing)
+        @php
+        $progress = $ongoing->activities
+        ->whereNotIn('activity', ['Equipment', 'Labors']);
+
+        $otherActualCont = $progress->count();
+        $otherActualprogess = $progress->sum('progress');
+
+        $progressValue = round($otherActualprogess / $otherActualCont, 2);
+        @endphp
         <tr class="border-b hover:bg-gray-50">
             <!-- Profile -->
             <td class="px-4 py-2"> {{ $ongoing->project_name }} </td>
@@ -137,11 +147,12 @@
             <td class="px-4 py-2"> {{ $ongoing->start_date }} </td>
             <td class="px-4 py-2"> {{ $ongoing->finish_date }} </td>
             <td class="px-4 py-2">
-                <progress value="50" max="100" class="w-32 h-2"></progress> 50%
+                <progress value="{{$progressValue}}" max="100" class="w-32 h-2"></progress> {{number_format($progressValue,2)}}%
             </td>
             <!-- Action -->
             <td class="px-4 py-2 text-center">
-                <a href="{{ route('project.view', ['id'=>$ongoing->id]) }}" class="text-blue-600 hover:underline">View</a>
+                <a href="{{ route('project.view', ['id'=>$ongoing->id]) }}"
+                    class="text-blue-600 hover:underline">View</a>
             </td>
         </tr>
         @empty
@@ -211,7 +222,8 @@
             </td>
             <!-- Action -->
             <td class="px-4 py-2 text-center">
-                <a href="{{ route('project.view', ['id'=>$overdue->id]) }}" class="text-blue-600 hover:underline">View</a>
+                <a href="{{ route('project.view', ['id'=>$overdue->id]) }}"
+                    class="text-blue-600 hover:underline">View</a>
             </td>
         </tr>
         @empty

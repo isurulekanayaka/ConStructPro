@@ -3,13 +3,14 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ClientController;
-use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EquipmentController;
-use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\QuantitationController;
+use App\Http\Controllers\PasswordResetController;
 
 /*
 |--------------------------------------------------------------------------
@@ -38,14 +39,30 @@ Route::post('/password-reset', [PasswordResetController::class, 'resetPassword']
 Route::get('/password-reset-form', [PasswordResetController::class, 'resetForm'])->name('password.reset.form');
 Route::post('/password-update', [PasswordResetController::class, 'updatePassword'])->name('password.update');
 
+// admin
+Route::middleware(['auth', 'check.position:admin'])->group(function () {
+    Route::get('/admin/dashboard', [DashboardController::class, 'admin'])->name('admin.dashboard');
+});
+
+// quality_supervisor
 Route::middleware(['auth', 'check.position:admin,quality_supervisor'])->group(function () {
     Route::get('/project/plan/{id}', [ProjectController::class, 'plan'])->name('project.plan');
     Route::post('/projects/upload-estimate', [ProjectController::class, 'uploadEstimate'])->name('projects.upload_estimate');
+
+    Route::get('/quality-supervisor/dashboard', [DashboardController::class, 'qualitySupervisor'])->name('quality_supervisor.dashboard');
 });
 
-Route::middleware(['auth', 'check.position:admin,quality_supervisor'])->group(function () {});
+// supervisor
+Route::middleware(['auth', 'check.position:admin,supervisor'])->group(function () {
+    Route::get('/supervisor/dashboard', [DashboardController::class, 'supervisor'])->name('supervisor.dashboard');
+});
+
+Route::middleware(['auth', 'check.position:admin,quality_supervisor,suprvisor'])->group(function () {});
 
 Route::middleware(['auth'])->group(function () {
+
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
     Route::get('/employees', [EmployeeController::class, 'index'])->name('employees');
     Route::get('/employee/add', [EmployeeController::class, 'create'])->name('employee.add');
     Route::post('/employee/add', [EmployeeController::class, 'store'])->name('employee.store');

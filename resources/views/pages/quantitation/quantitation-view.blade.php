@@ -32,39 +32,43 @@
             <div class="flex items-center gap-3">
                 <img src="{{ asset('icons/excel.png') }}" alt="Excel Icon" class="w-10 h-10">
                 <div>
-                    <p class="font-medium text-gray-700">{{ $expected->document_name . '.' . $expected->document_type }}</p>
+                    <p class="font-medium text-gray-700">
+                        {{ isset($expected) ? ($expected->document_name . '.' . $expected->document_type) : 'No
+                        Document' }}
+                    </p>
                     <p class="text-sm text-gray-500">
                         Uploaded by <span class="font-medium text-gray-700">
-                            {{ $expected->creator->f_name . ' ' . $expected->creator->l_name }}
+                            {{ isset($expected->creator) ? ($expected->creator->f_name . ' ' .
+                            $expected->creator->l_name) : '-' }}
                         </span>
                     </p>
                 </div>
             </div>
 
             <!-- Download Button -->
-            <button
-                type="button"
-                onclick="viewdownload('{{ asset('storage/' . $expected->document_path) }}')"
-                class="flex items-center gap-2 bg-gray-50 text-black px-3 py-2 rounded-lg shadow-sm hover:bg-gray-100 transition"
-            >
+            @if(isset($expected))
+            <button type="button" onclick="viewdownload('{{ asset('storage/' . $expected->document_path) }}')"
+                class="flex items-center gap-2 bg-gray-50 text-black px-3 py-2 rounded-lg shadow-sm hover:bg-gray-100 transition">
                 <img src="{{ asset('icons/download_1.png') }}" alt="Download" class="h-5 w-5">
                 <span class="text-sm font-medium">Download</span>
             </button>
+            @endif
         </div>
 
         <!-- Meta Info -->
         <div class="mt-3 flex flex-col sm:flex-row sm:gap-8 text-sm text-gray-600">
             <p>
                 <span class="font-semibold">Quantity Surveyor:</span>
-                {{ $expected->creator->f_name . ' ' . $expected->creator->l_name }}
+                {{ isset($expected->creator) ? ($expected->creator->f_name . ' ' . $expected->creator->l_name) : '-' }}
             </p>
             <p>
                 <span class="font-semibold">Upload Date:</span>
-                {{ $expected->updated_at->format('Y.m.d') }}
+                {{ isset($expected) ? $expected->updated_at->format('Y.m.d') : '-' }}
             </p>
         </div>
     </div>
 </div>
+
 
 <div class="border-gray-500 mt-8">
     <div class="flex w-full gap-8">
@@ -148,7 +152,7 @@
 
         <h2 class="text-lg font-bold mb-4 text-center text-orange-500">Bill Of Quantities</h2>
 
-        <form action="{{ route('projects.upload_expenses') }}"method="POST" enctype="multipart/form-data" class="">
+        <form action="{{ route('projects.upload_expenses') }}" method="POST" enctype="multipart/form-data" class="">
             @csrf
             <input type="hidden" name="id" id="equipmentId" value="{{$project->id}}"> <!-- hidden for edit -->
 

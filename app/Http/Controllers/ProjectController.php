@@ -158,11 +158,37 @@ class ProjectController extends Controller
 
     public function view($id)
     {
-        // Find the project by ID or throw a 404 error if not found
-        $project = Project::findOrFail($id);
+        // Find the project by ID or throw 404
+        $project = Project::with('activities')->findOrFail($id);
 
-        // Return the view and pass the project data
-        return view('pages.project.project-view', compact('project'));
+        // Calculate total actual_price for different categories
+        $equipmentTotal = $project->activities
+            ->where('activity', 'Equipment')
+            ->sum('actual_price');
+
+        $laborsTotal = $project->activities
+            ->where('activity', 'Labors')
+            ->sum('actual_price');
+
+        $otherTotal = $project->activities
+            ->whereNotIn('activity', ['Equipment', 'Labors'])
+            ->sum('actual_price');
+
+        $projectCompletion = $project->activities
+            ->whereNotIn('activity', ['Equipment', 'Labors']);
+
+        $otherActualCont = $projectCompletion->count();
+        $otherActualprogess = $projectCompletion->sum('progress');
+
+        $progress = round($otherActualprogess / $otherActualCont, 2);
+        // Return the view with totals
+        return view('pages.project.project-view', compact(
+            'project',
+            'equipmentTotal',
+            'laborsTotal',
+            'otherTotal',
+            'progress'
+        ));
     }
 
     public function plan($id)

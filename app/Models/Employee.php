@@ -29,6 +29,11 @@ class Employee extends Model
     /**
      * Relationship: Employee belongs to a user
      */
+    public function projects()
+    {
+        return $this->belongsToMany(Project::class, 'project_members');
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);

@@ -90,7 +90,7 @@
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Dashboard</p>
             </a>
-            <a href="{{ route('equipments') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+            <a href="{{ route('supervisor.projects') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Projects</p>
             </a>

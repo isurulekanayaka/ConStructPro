@@ -55,6 +55,11 @@ Route::middleware(['auth', 'check.position:admin,quality_supervisor'])->group(fu
 // supervisor
 Route::middleware(['auth', 'check.position:admin,supervisor'])->group(function () {
     Route::get('/supervisor/dashboard', [DashboardController::class, 'supervisor'])->name('supervisor.dashboard');
+
+    Route::get('/supervisor/projects', [ProjectController::class, 'supervisor'])->name('supervisor.projects');
+    Route::get('/supervisor/project/view/{id}', [ProjectController::class, 'supervisorView'])->name('supervisor.project.view');
+    Route::get('/supervisor/project/update/{id}', [ProjectController::class, 'supervisorUpdate'])->name('supervisor.project.update');
+
 });
 
 Route::middleware(['auth', 'check.position:admin,quality_supervisor,suprvisor'])->group(function () {});

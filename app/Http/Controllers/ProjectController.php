@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use App\Models\ProjectMember;
 use App\Models\ProjectActivity;
 use App\Models\ProjectDocument;
+use App\Models\Worker;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -284,7 +285,23 @@ class ProjectController extends Controller
     public function supervisorUpdate($id)
     {
         $project = Project::findOrFail($id);
-        return view('pages.project.supervisor-project-update');
+        $workers = Worker::get();
+
+        $date = Carbon::today()->toDateString();
+
+        $equipmentTotal = $project->activities
+            ->where('activity', 'Equipment')
+            ->sum('actual_price');
+
+        $laborsTotal = $project->activities
+            ->where('activity', 'Labors')
+            ->sum('actual_price');
+
+        $otherTotal = $project->activities
+            ->whereNotIn('activity', ['Equipment', 'Labors'])
+            ->sum('actual_price');
+
+        return view('pages.project.supervisor-project-update', compact('project', 'workers', 'equipmentTotal', 'laborsTotal', 'otherTotal', 'date'));
     }
 
     public function plan($id)
@@ -448,6 +465,38 @@ class ProjectController extends Controller
             ]);
 
             return back()->with('error', 'Failed to upload expenses. Please check your Excel file or try again later.');
+        }
+    }
+
+    public function addActivity(Request $request)
+    {
+        try {
+            // 1️⃣ Validate incoming request
+            $validated = $request->validate([
+                'activity_name' => 'required|string|max:255',
+                'activity_price' => 'required|numeric|min:0',
+                'project_id' => 'required|exists:projects,id',
+            ]);
+
+            // 2️⃣ Find the project
+            $project = Project::findOrFail($validated['project_id']);
+
+            // 3️⃣ Create a new activity
+            $activity = ProjectActivity::create([
+                'project_id' => $validated['project_id'],
+                'activity' => $validated['activity_name'],
+                'price' => $validated['activity_price'],
+            ]);
+
+            // 4️⃣ Update project estimated value and save
+            $project->estimated_value += $validated['activity_price'];
+            $project->save();
+
+            // 5️⃣ Redirect back with success message
+            return redirect()->back()->with('success', 'Activity added successfully!');
+        } catch (Exception $e) {
+            // Other errors (database, server, etc.)
+            return redirect()->back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
     }
 }

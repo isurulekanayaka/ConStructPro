@@ -2,7 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DailyController;
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\WorkerController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\DocumentController;
@@ -59,6 +61,11 @@ Route::middleware(['auth', 'check.position:admin,supervisor'])->group(function (
     Route::get('/supervisor/projects', [ProjectController::class, 'supervisor'])->name('supervisor.projects');
     Route::get('/supervisor/project/view/{id}', [ProjectController::class, 'supervisorView'])->name('supervisor.project.view');
     Route::get('/supervisor/project/update/{id}', [ProjectController::class, 'supervisorUpdate'])->name('supervisor.project.update');
+    Route::post('/activity/add', [ProjectController::class, 'addActivity'])->name('new.activity.store');
+
+    Route::post('/workers/update-rates', [WorkerController::class, 'updateRates'])->name('workers.updateRates');
+
+    Route::post('/daily/update', [DailyController::class, 'update'])->name('daily.update');
 
 });
 

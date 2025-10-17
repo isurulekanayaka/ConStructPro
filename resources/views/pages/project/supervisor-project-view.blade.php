@@ -37,7 +37,7 @@
             $values = [
             'Contract Value' => $project->contract_value ?? 0,
             'Estimated Value' => $project->estimated_value ?? 0,
-            'Actual Budget' => $project->actual_budget ?? 0,
+            'Actual Budget' => $project->actual_value ?? 0,
             'Revenue' => $project->revenue ?? 0,
             ];
             @endphp

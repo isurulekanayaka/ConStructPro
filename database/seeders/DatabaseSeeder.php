@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use App\Models\User;
+use App\Models\Worker;
 use App\Models\Employee;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -36,5 +37,18 @@ class DatabaseSeeder extends Seeder
             'nic_address' => 'Colombo, Sri Lanka',
             'hire_date' => '2020-01-01',
         ]);
+
+        $workers = [
+            ['role' => 'Mason', 'rate' => 4000],
+            ['role' => 'Helper', 'rate' => 3000],
+            ['role' => 'Electrician', 'rate' => 3500],
+            ['role' => 'Plumber', 'rate' => 3000],
+            ['role' => 'Carpenter', 'rate' => 4500],
+            ['role' => 'Painter', 'rate' => 3000],
+        ];
+
+        foreach ($workers as $worker) {
+            Worker::create($worker);
+        }
     }
 }

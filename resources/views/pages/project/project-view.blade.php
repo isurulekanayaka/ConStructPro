@@ -35,7 +35,7 @@
 </div>
 
 <div class="flex gap-5 mt-5">
-    <div class="w-1/2 bg-[#7171710D] p-4 rounded-lg">
+    <div class="w-1/2 bg-red-50 p-4 rounded-lg">
         <p class="font-semibold mb-4 text-lg">Project Details</p>
         <div class="grid grid-cols-3 gap-4">
             <div class="flex flex-col">
@@ -63,7 +63,7 @@
 
     <div class="flex w-1/2 gap-5">
         <!-- Budget Plan -->
-        <div class="w-1/2 bg-[#7171710D] p-4 rounded-lg">
+        <div class="w-1/2 bg-red-50 p-4 rounded-lg">
             <p class="font-semibold mb-4 text-lg">Budget Plan</p>
             <div class="flex flex-col gap-3">
                 <div class="flex justify-between">
@@ -86,7 +86,7 @@
         </div>
 
         <!-- Project Dates & Work -->
-        <div class="w-1/2 bg-[#7171710D] p-4 rounded-lg">
+        <div class="w-1/2 bg-red-50 p-4 rounded-lg">
             <p class="font-semibold mb-2 text-lg">Project Timeline</p>
             <div class="flex justify-between border-b ">
                 <div class="flex flex-col gap-2">
@@ -129,7 +129,7 @@
 <!-- Second Row: Documents, Project Expenses, Project Completion, Team Members -->
 <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mt-5">
     <!-- Documents Card -->
-    <div class="bg-[#7171710D] rounded-lg shadow-sm p-6 h-fit">
+    <div class="bg-red-50 rounded-lg shadow-sm p-6 h-fit">
         <div class="flex justify-between items-center mb-4">
             <h2 class="text-lg font-semibold text-gray-800">Documents</h2>
             <span class="text-sm text-gray-500">{{ $project->documents->count() }} files</span>
@@ -199,7 +199,7 @@
     </div>
 
     <!-- Project Expenses Overview Card -->
-    <div class="bg-[#7171710D] rounded-lg shadow-sm p-6 h-fit">
+    <div class="bg-red-50 rounded-lg shadow-sm p-6 h-fit">
         <h2 class="text-lg font-semibold text-gray-800 mb-4">Expenses</h2>
         <div class="flex gap-5">
             <div class="flex justify-center mb-4">
@@ -207,32 +207,32 @@
             </div>
 
             <div class="space-y-2">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-start gap-2">
                     <div class="flex items-center">
                         <div class="w-2 h-2 bg-red-400 rounded-full mr-2"></div>
                     </div>
-                    <span class="font-semibold">{{ number_format($equipmentTotal ?? 0, 0) }}</span>
+                    <span class="font-semibold">Equipments</span>
                 </div>
 
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-start gap-2">
                     <div class="flex items-center">
                         <div class="w-2 h-2 bg-blue-400 rounded-full mr-2"></div>
                     </div>
-                    <span class="font-semibold">{{ number_format($laborsTotal ?? 0, 0) }}</span>
+                    <span class="font-semibold">Labors</span>
                 </div>
 
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-start gap-2">
                     <div class="flex items-center">
                         <div class="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
                     </div>
-                    <span class="font-semibold">{{ number_format($otherTotal ?? 0, 0) }}</span>
+                    <span class="font-semibold">Others</span>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Project Completion Card -->
-    <div class="bg-[#7171710D] rounded-lg shadow-sm p-6 h-fit">
+    <div class="bg-red-50 rounded-lg shadow-sm p-6 h-fit">
         <h2 class="text-lg font-semibold text-gray-800 mb-4">Completion</h2>
 
         <div class="flex justify-center items-center mb-4">
@@ -245,16 +245,6 @@
         </div>
 
         <div class="space-y-3">
-            <div>
-                <div class="flex justify-between text-sm mb-1">
-                    <span class="text-gray-600">Progress</span>
-                    <span class="font-medium">{{ $progress }}%</span>
-                </div>
-                <div class="w-full bg-gray-200 rounded-full h-2">
-                    <div class="bg-orange-500 h-2 rounded-full transition-all duration-300"
-                        style="width: {{ $progress }}%"></div>
-                </div>
-            </div>
 
             <div class="pt-2 border-t">
                 <div class="flex justify-between text-sm">
@@ -306,7 +296,7 @@
 
 <div class="flex gap-6 mt-5">
     <!-- Documents Card -->
-    <div class="bg-[#7171710D] rounded-lg shadow-sm p-6 h-fit">
+    <div class="bg-red-50 rounded-lg shadow-sm p-6 h-fit">
         <div>
             <h2 class="text-lg font-semibold text-gray-800 mb-4">Tasks Completion</h2>
 

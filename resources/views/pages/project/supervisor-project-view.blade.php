@@ -178,16 +178,6 @@
                 </div>
 
                 <div class="space-y-3">
-                    <div>
-                        <div class="flex justify-between text-sm mb-1">
-                            <span class="text-gray-600">Progress</span>
-                            <span class="font-medium">{{ $progress }}%</span>
-                        </div>
-                        <div class="w-full bg-gray-200 rounded-full h-2">
-                            <div class="bg-orange-500 h-2 rounded-full transition-all duration-300"
-                                style="width: {{ $progress }}%"></div>
-                        </div>
-                    </div>
 
                     <div class="pt-2 border-t">
                         <div class="flex justify-between text-sm">

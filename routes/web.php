@@ -50,6 +50,8 @@ Route::middleware(['auth', 'check.position:admin'])->group(function () {
 Route::middleware(['auth', 'check.position:admin,quality_supervisor'])->group(function () {
     Route::get('/project/plan/{id}', [ProjectController::class, 'plan'])->name('project.plan');
     Route::post('/projects/upload-estimate', [ProjectController::class, 'uploadEstimate'])->name('projects.upload_estimate');
+    Route::get('/qualitysupervisor/projects', [ProjectController::class, 'qualitySupervisor'])->name('qualitysupervisor.projects');
+    Route::get('/qualitysupervisor/project/view/{id}', [ProjectController::class, 'qualitySupervisorView'])->name('qualitysupervisor.project.view');
 
     Route::get('/quality-supervisor/dashboard', [DashboardController::class, 'qualitySupervisor'])->name('quality_supervisor.dashboard');
 });

@@ -109,6 +109,56 @@ class ProjectController extends Controller
         ));
     }
 
+        public function qualitySupervisor(Request $request)
+    {
+        $searchComplete = $request->input('complete_search');
+        $searchOngoing  = $request->input('ongoing_search');
+        $searchOverdue  = $request->input('overdue_search');
+        $sort           = $request->input('sort', 'desc');
+
+        $employee = auth()->user()->employee;
+
+        // Completed projects
+        $completes = $employee->projects()
+            ->where('projects.status', 'complete') // specify table
+            ->when($searchComplete, function ($query, $searchComplete) {
+                $query->where('projects.project_name', 'like', "%{$searchComplete}%");
+            })
+            ->orderBy('projects.created_at', $sort)
+            ->take(5)
+            ->get();
+
+        // Ongoing projects
+        $ongoing = $employee->projects()
+            ->where('projects.status', 'ongoing')
+            ->when($searchOngoing, function ($query, $searchOngoing) {
+                $query->where('projects.project_name', 'like', "%{$searchOngoing}%");
+            })
+            ->orderBy('projects.created_at', $sort)
+            ->take(5)
+            ->get();
+
+        // Overdue projects
+        $overdue = $employee->projects()
+            ->where('projects.status', 'overdue')
+            ->when($searchOverdue, function ($query, $searchOverdue) {
+                $query->where('projects.project_name', 'like', "%{$searchOverdue}%");
+            })
+            ->orderBy('projects.created_at', $sort)
+            ->take(5)
+            ->get();
+
+        return view('pages.project.qualitysupervisor-project', compact(
+            'completes',
+            'ongoing',
+            'overdue',
+            'sort',
+            'searchComplete',
+            'searchOngoing',
+            'searchOverdue'
+        ));
+    }
+
     public function create()
     {
         $members = User::whereIn('position', ['quality_supervisor', 'supervisor'])->get();
@@ -273,6 +323,46 @@ class ProjectController extends Controller
             ->first();
         // Return the view with totals
         return view('pages.project.supervisor-project-view', compact(
+            'project',
+            'equipmentTotal',
+            'laborsTotal',
+            'otherTotal',
+            'progress',
+            'expected'
+        ));
+    }
+
+    public function qualitySupervisorView($id)
+    {
+        // Find the project by ID or throw 404
+        $project = Project::with('activities')->findOrFail($id);
+
+        // Calculate total actual_price for different categories
+        $equipmentTotal = $project->activities
+            ->where('activity', 'Equipment')
+            ->sum('actual_price');
+
+        $laborsTotal = $project->activities
+            ->where('activity', 'Labors')
+            ->sum('actual_price');
+
+        $otherTotal = $project->activities
+            ->whereNotIn('activity', ['Equipment', 'Labors'])
+            ->sum('actual_price');
+
+        $projectCompletion = $project->activities
+            ->whereNotIn('activity', ['Equipment', 'Labors']);
+
+        $otherActualCont = $projectCompletion->count();
+        $otherActualprogess = $projectCompletion->sum('progress');
+
+        $progress = round($otherActualprogess / $otherActualCont, 2);
+
+        $expected = $project->documents()
+            ->where('document_category', 'estimated')
+            ->first();
+
+        return view('pages.project.qualitysupervisor-project-view', compact(
             'project',
             'equipmentTotal',
             'laborsTotal',

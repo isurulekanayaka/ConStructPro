@@ -70,7 +70,8 @@
             <a href="{{ route('equipments') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Equipments</p>
-            </a><a href="{{ route('quantitation') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+            </a>
+            <a href="{{ route('quantitation') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Bill Of Quantities</p>
             </a>
@@ -98,6 +99,18 @@
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Equipments</p>
             </a>
+            <a href="{{ route('quantitation') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+                <p>Bill Of Quantities</p>
+            </a>
+            <a href="{{ route('documents') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+                <p>Documents</p>
+            </a>
+            <a href="#" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+                <p>Reports</p>
+            </a>
 
             {{-- quality_supervisor --}}
             @elseif ($position === 'quality_supervisor')
@@ -105,6 +118,15 @@
                 class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Dashboard</p>
+            </a>
+            <a href="{{ route('qualitysupervisor.projects') }}"
+                class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+                <p>Projects</p>
+            </a>
+            <a href="{{ route('quantitation') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+                <p>Bill Of Quantities</p>
             </a>
             @endif
 

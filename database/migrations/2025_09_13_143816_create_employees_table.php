@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('employees', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade'); // FK to users
-            $table->string('emp_id');
+            $table->string('emp_id')->unique();
             $table->string('f_name');
             $table->string('l_name');
             $table->date('dob')->nullable();

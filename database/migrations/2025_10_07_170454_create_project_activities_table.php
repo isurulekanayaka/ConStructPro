@@ -19,6 +19,9 @@ return new class extends Migration
             $table->decimal('actual_price', 10, 2)->nullable();
             $table->integer('progress')->default(0);
             $table->timestamps();
+
+            // Make activity unique per project
+            $table->unique(['project_id', 'activity']);
         });
     }
 

@@ -49,9 +49,6 @@
             Sort
         </a>
         <a href="{{ route('document.add') }}"
-            class="flex bg-orange-500  rounded-md px-4 gap-2 border h-fit py-2 text-white">
-            <img class="w-5 h-5" src="{{ asset('icons/folder.png') }}" alt="">
-            Add Document
         </a>
     </div>
 </div>

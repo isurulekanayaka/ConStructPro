@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('clients', function (Blueprint $table) {
             $table->id();
-            $table->string('client_id');
+            $table->string('client_id')->unique();
 
             // Link to user
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');

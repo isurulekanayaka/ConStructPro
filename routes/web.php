@@ -48,6 +48,7 @@ Route::middleware(['auth', 'check.position:admin'])->group(function () {
     Route::get('/admin/dashboard', [DashboardController::class, 'admin'])->name('admin.dashboard');
 
     Route::get('/admin/invoices/{id}', [InvoiceController::class, 'index'])->name('invoices');
+    Route::post('/admin/invoice', [InvoiceController::class, 'store'])->name('invoices.store');
 
     Route::get('/employees', [EmployeeController::class, 'index'])->name('employees');
     Route::get('/employee/add', [EmployeeController::class, 'create'])->name('employee.add');

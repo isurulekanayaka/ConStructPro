@@ -25,19 +25,28 @@ class Project extends Model
     ];
 
     // Relations
-    public function members() {
+    public function members()
+    {
         return $this->belongsToMany(Employee::class, 'project_members');
     }
 
-    public function activities() {
+    public function activities()
+    {
         return $this->hasMany(ProjectActivity::class);
     }
 
-    public function documents() {
+    public function documents()
+    {
         return $this->hasMany(ProjectDocument::class);
     }
 
-    public function client() {
+    public function client()
+    {
         return $this->belongsTo(Client::class);
+    }
+
+    public function invoices()
+    {
+        return $this->hasMany(Invoice::class);
     }
 }

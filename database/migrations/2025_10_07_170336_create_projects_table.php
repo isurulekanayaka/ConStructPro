@@ -13,7 +13,7 @@ return new class extends Migration
         Schema::create('projects', function (Blueprint $table) {
             $table->id();
             $table->string('project_id')->unique();
-            $table->string('project_name');
+            $table->string('project_name')->unique();
             $table->foreignId('client_id')->constrained('clients')->onDelete('cascade');
             $table->string('project_type');
             $table->string('project_location');

@@ -87,7 +87,8 @@
                 <img src="{{ asset('icons/doc.png') }}" alt="">
                 <p>Documents</p>
             </a>
-            <a href="#" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+            <a href="{{ route('reports') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded
+                {{ request()->routeIs('reports', 'reports.*') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
                 <img src="{{ asset('icons/rep.png') }}" alt="">
                 <p>Reports</p>
             </a>
@@ -119,7 +120,8 @@
                 <img src="{{ asset('icons/doc.png') }}" alt="">
                 <p>Documents</p>
             </a>
-            <a href="#" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+            <a href="{{ route('reports') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded
+                {{ request()->routeIs('reports', 'reports.*') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
                 <img src="{{ asset('icons/rep.png') }}" alt="">
                 <p>Reports</p>
             </a>

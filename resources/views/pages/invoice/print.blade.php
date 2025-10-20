@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -70,27 +71,29 @@
             </thead>
             <tbody>
                 @forelse ($invoice->items as $index => $item)
-                    <tr class="hover:bg-gray-50">
-                        <td class="border border-gray-300 px-3 py-2 text-center">{{ $index + 1 }}</td>
-                        <td class="border border-gray-300 px-3 py-2">{{ $item->activity->activity ?? 'N/A' }}</td>
-                        <td class="border border-gray-300 px-3 py-2 text-right">{{ number_format($item->amount, 2) }}</td>
-                    </tr>
+                <tr class="hover:bg-gray-50">
+                    <td class="border border-gray-300 px-3 py-2 text-center">{{ $index + 1 }}</td>
+                    <td class="border border-gray-300 px-3 py-2">{{ $item->activity->activity ?? 'N/A' }}</td>
+                    <td class="border border-gray-300 px-3 py-2 text-right">{{ number_format($item->amount, 2) }}</td>
+                </tr>
                 @empty
-                    <tr>
-                        <td colspan="3" class="text-center text-gray-500 py-3 border border-gray-300">
-                            No activities found.
-                        </td>
-                    </tr>
+                <tr>
+                    <td colspan="3" class="text-center text-gray-500 py-3 border border-gray-300">
+                        No activities found.
+                    </td>
+                </tr>
                 @endforelse
 
                 <!-- Totals -->
                 <tr class="font-semibold bg-gray-50">
                     <td colspan="2" class="text-right px-3 py-2">Subtotal</td>
-                    <td class="border border-gray-300 px-3 py-2 text-right">{{ number_format($invoice->subtotal, 2) }}</td>
+                    <td class="border border-gray-300 px-3 py-2 text-right">{{ number_format($invoice->subtotal, 2) }}
+                    </td>
                 </tr>
                 <tr class="font-semibold bg-gray-50">
                     <td colspan="2" class="text-right px-3 py-2">Discount</td>
-                    <td class="border border-gray-300 px-3 py-2 text-right">{{ number_format($invoice->discount, 2) }}</td>
+                    <td class="border border-gray-300 px-3 py-2 text-right">{{ number_format($invoice->discount, 2) }}
+                    </td>
                 </tr>
                 <tr class="font-bold bg-orange-50">
                     <td colspan="2" class="text-right px-3 py-2 text-orange-700">Total</td>
@@ -114,9 +117,18 @@
         </div>
     </div>
 
-    <!-- Auto Print -->
+    <!-- Auto Print and Redirect Back -->
     <script>
-        window.print();
+        window.onload = function() {
+            window.print();
+
+            // After printing (or canceling), go back to previous page
+            window.onafterprint = function() {
+                window.history.back();
+            };
+        };
     </script>
+
 </body>
+
 </html>

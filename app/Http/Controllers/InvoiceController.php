@@ -7,6 +7,7 @@ use App\Models\Invoice;
 use App\Models\Project;
 use App\Models\InvoiceItem;
 use Illuminate\Http\Request;
+use App\Models\ProjectActivity;
 
 class InvoiceController extends Controller
 {
@@ -29,6 +30,7 @@ class InvoiceController extends Controller
 
         try {
             $project = Project::findOrFail($request->id);
+            $projectId = $project->id; // define projectId
             $userId = $project->client_id;
 
             // Convert null amounts to 0
@@ -39,13 +41,13 @@ class InvoiceController extends Controller
 
             // Generate a unique invoice number
             $lastInvoice = Invoice::latest()->first();
-            $nextNumber = $lastInvoice ? intval(str_replace('INV-', '', $lastInvoice->invoice_id)) + 1 : 1;
+            $nextNumber = $lastInvoice ? intval(str_replace('INV-', '', $lastInvoice->invoice_number)) + 1 : 1;
             $invoiceNumber = 'INV-' . str_pad($nextNumber, 3, '0', STR_PAD_LEFT);
 
             // Create invoice
             $invoice = Invoice::create([
                 'invoice_number' => $invoiceNumber,
-                'project_id' => $project->id,
+                'project_id' => $projectId,
                 'client_id' => $userId,
                 'subtotal' => $subtotal,
                 'discount' => $discount,
@@ -65,6 +67,21 @@ class InvoiceController extends Controller
                         'amount' => $amount,
                     ]);
                 }
+            }
+
+            // Recalculate total invoice subtotal including this invoice
+            $totalInvoiceSubtotal = $project->invoices()->sum('subtotal');
+
+            // Check if all activities are complete
+            $allActivitiesComplete = ProjectActivity::where('project_id', $projectId)
+                ->get()
+                ->every(fn($a) => $a->progress == 100);
+
+            // Update project status only if all activities are complete
+            // and total invoice subtotal matches contract value
+            if ($allActivitiesComplete && $project->contract_value == $totalInvoiceSubtotal) {
+                $project->status = 'complete';
+                $project->save();
             }
 
             return redirect()->back()->with('success', 'Invoice created successfully!');

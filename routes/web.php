@@ -2,8 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\DailyController;
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\WorkerController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\ProjectController;
@@ -14,7 +16,6 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\QuantitationController;
 use App\Http\Controllers\PasswordResetController;
-use App\Http\Controllers\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -124,6 +125,8 @@ Route::middleware(['auth', 'check.position:admin,quality_supervisor,suprvisor'])
 
     Route::get('quantitation', [QuantitationController::class, 'index'])->name('quantitation');
     Route::get('/quantitation/view/{id}', [QuantitationController::class, 'view'])->name('quantitation.view');
+
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports');
 });
 
 Route::middleware(['auth'])->group(function () {

@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
+use App\Models\Invoice;
 use App\Models\Project;
+use App\Models\InvoiceItem;
 use Illuminate\Http\Request;
 
 class InvoiceController extends Controller
@@ -11,5 +14,62 @@ class InvoiceController extends Controller
     {
         $project = Project::findOrFail($id);
         return view('pages.invoice.invoive', compact('project'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'amounts' => 'required|array',
+            'amounts.*' => 'nullable|numeric', // allow null
+            'subtotal' => 'nullable|numeric',
+            'discount' => 'nullable|numeric',
+            'total' => 'nullable|numeric',
+            'id' => 'required|exists:projects,id',
+        ]);
+
+        try {
+            $project = Project::findOrFail($request->id);
+            $userId = $project->client_id;
+
+            // Convert null amounts to 0
+            $amounts = array_map(fn($a) => $a ?? 0, $request->amounts);
+            $subtotal = array_sum($amounts);
+            $discount = $request->discount ?? 0;
+            $total = $subtotal - $discount;
+
+            // Generate a unique invoice number
+            $lastInvoice = Invoice::latest()->first();
+            $nextNumber = $lastInvoice ? intval(str_replace('INV-', '', $lastInvoice->invoice_id)) + 1 : 1;
+            $invoiceNumber = 'INV-' . str_pad($nextNumber, 3, '0', STR_PAD_LEFT);
+
+            // Create invoice
+            $invoice = Invoice::create([
+                'invoice_number' => $invoiceNumber,
+                'project_id' => $project->id,
+                'client_id' => $userId,
+                'subtotal' => $subtotal,
+                'discount' => $discount,
+                'total' => $total,
+            ]);
+
+            // Update project's paid amount
+            $project->paid = ($project->paid ?? 0) + $total;
+            $project->save();
+
+            // Save invoice items
+            foreach ($amounts as $activityId => $amount) {
+                if ($amount > 0) {
+                    InvoiceItem::create([
+                        'invoice_id' => $invoice->id,
+                        'activity_id' => $activityId,
+                        'amount' => $amount,
+                    ]);
+                }
+            }
+
+            return redirect()->back()->with('success', 'Invoice created successfully!');
+        } catch (Exception $e) {
+            return redirect()->back()->with('error', 'Failed to create invoice: ' . $e->getMessage());
+        }
     }
 }

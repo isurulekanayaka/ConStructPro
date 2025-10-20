@@ -84,9 +84,16 @@ class InvoiceController extends Controller
                 $project->save();
             }
 
-            return redirect()->back()->with('success', 'Invoice created successfully!');
+            return redirect()->route('print', $invoice->id);
         } catch (Exception $e) {
             return redirect()->back()->with('error', 'Failed to create invoice: ' . $e->getMessage());
         }
+    }
+
+    public function print($id)
+    {
+        $invoice = Invoice::findOrFail($id);
+
+        return view('pages.invoice.print', compact('invoice'));
     }
 }

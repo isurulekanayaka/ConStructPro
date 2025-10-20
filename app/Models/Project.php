@@ -49,4 +49,13 @@ class Project extends Model
     {
         return $this->hasMany(Invoice::class);
     }
+
+    // In Project.php (model)
+    public static function markOverdue()
+    {
+        $today = now()->toDateString();
+        Project::where('status', '!=', 'complete')
+            ->whereDate('finish_date', '<', $today)
+            ->update(['status' => 'overdue']);
+    }
 }

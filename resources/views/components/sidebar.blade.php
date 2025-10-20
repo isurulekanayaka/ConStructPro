@@ -51,98 +51,120 @@
 
             {{-- admin --}}
             @if ($position === 'admin')
-            <a href="{{ route('admin.dashboard') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+            <a href="{{ route('admin.dashboard') }}" class="flex gap-2 items-center p-2 rounded
+                {{ request()->routeIs('admin.dashboard') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Dashboard</p>
             </a>
-            <a href="{{ route('employees') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+            <a href="{{ route('employees') }}"
+                class="flex gap-2 items-center p-2 rounded
+                {{ request()->routeIs('employees', 'employee.add', 'employee.view', 'employee.edit') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
                 <img src="{{ asset('icons/people.png') }}" alt="">
                 <p>Employees</p>
             </a>
-            <a href="{{ route('projects') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
-                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+            <a href="{{ route('projects') }}" class="flex gap-2 items-center p-2 rounded
+            {{ request()->routeIs('projects', 'project.*') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
+                <img src="{{ asset('icons/Project.png') }}" alt="">
                 <p>Projects</p>
             </a>
-            <a href="{{ route('clients') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
-                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+            <a href="{{ route('clients') }}" class="flex gap-2 items-center p-2 rounded
+            {{ request()->routeIs('clients', 'client.*') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
+                <img src="{{ asset('icons/client.png') }}" alt="">
                 <p>Clients</p>
             </a>
-            <a href="{{ route('equipments') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
-                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+            <a href="{{ route('equipments') }}" class="flex gap-2 items-center p-2 rounded
+            {{ request()->routeIs('equipments', 'equipment.*') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
+                <img src="{{ asset('icons/equ.png') }}" alt="">
                 <p>Equipments</p>
             </a>
-            <a href="{{ route('quantitation') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
-                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+            <a href="{{ route('quantitation') }}" class="flex gap-2 items-center p-2 rounded
+            {{ request()->routeIs('quantitation', 'quantitation.*') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
+                <img src="{{ asset('icons/boq1.png') }}" alt="">
                 <p>Bill Of Quantities</p>
             </a>
-            <a href="{{ route('documents') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
-                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+            <a href="{{ route('documents') }}" class="flex gap-2 items-center p-2 rounded
+                {{ request()->routeIs('documents', 'documents.*') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
+                <img src="{{ asset('icons/doc.png') }}" alt="">
                 <p>Documents</p>
             </a>
             <a href="#" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
-                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+                <img src="{{ asset('icons/rep.png') }}" alt="">
                 <p>Reports</p>
             </a>
 
             {{-- supervisor --}}
             @elseif ($position === 'supervisor')
-            <a href="{{ route('supervisor.dashboard') }}"
-                class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+            <a href="{{ route('supervisor.dashboard') }}" class="flex gap-2 items-center p-2 rounded
+                {{ request()->routeIs('supervisor.dashboard') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Dashboard</p>
             </a>
-            <a href="{{ route('supervisor.projects') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
-                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+            <a href="{{ route('supervisor.projects') }}" class="flex gap-2 items-center p-2 rounded
+                {{ request()->routeIs('supervisor.projects', 'supervisor.projects.*') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
+                <img src="{{ asset('icons/Project.png') }}" alt="">
                 <p>Projects</p>
             </a>
-            <a href="{{ route('equipments') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
-                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+            <a href="{{ route('equipments') }}" class="flex gap-2 items-center p-2 rounded
+                {{ request()->routeIs('equipments', 'equipment.*') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
+                <img src="{{ asset('icons/equ.png') }}" alt="">
                 <p>Equipments</p>
             </a>
-            <a href="{{ route('quantitation') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
-                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+            <a href="{{ route('quantitation') }}" class="flex gap-2 items-center p-2 rounded
+                {{ request()->routeIs('quantitation', 'quantitation.*') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
+                <img src="{{ asset('icons/boq1.png') }}" alt="">
                 <p>Bill Of Quantities</p>
             </a>
-            <a href="{{ route('documents') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
-                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+            <a href="{{ route('documents') }}" class="flex gap-2 items-center p-2 rounded
+                {{ request()->routeIs('documents', 'documents.*') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
+                <img src="{{ asset('icons/doc.png') }}" alt="">
                 <p>Documents</p>
             </a>
             <a href="#" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
-                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+                <img src="{{ asset('icons/rep.png') }}" alt="">
                 <p>Reports</p>
             </a>
 
             {{-- quality_supervisor --}}
             @elseif ($position === 'quality_supervisor')
-            <a href="{{ route('quality_supervisor.dashboard') }}"
-                class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
+           <a href="{{ route('quality_supervisor.dashboard') }}"
+            class="flex gap-2 items-center p-2 rounded
+            {{ request()->routeIs('quality_supervisor.dashboard') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
                 <img src="{{ asset('icons/dashboard.png') }}" alt="">
                 <p>Dashboard</p>
             </a>
             <a href="{{ route('qualitysupervisor.projects') }}"
-                class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
-                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+            class="flex gap-2 items-center p-2 rounded
+            {{ request()->routeIs('qualitysupervisor.projects', 'qualitysupervisor.projects.*') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
+                <img src="{{ asset('icons/Project.png') }}" alt="">
                 <p>Projects</p>
             </a>
-            <a href="{{ route('quantitation') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
-                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+            <a href="{{ route('quantitation') }}"
+            class="flex gap-2 items-center p-2 rounded
+            {{ request()->routeIs('quantitation', 'quantitation.*') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
+                <img src="{{ asset('icons/boq1.png') }}" alt="">
                 <p>Bill Of Quantities</p>
             </a>
             @endif
 
-
-            <a href="{{ route('notification') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
-                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+            <a href="{{ route('notification') }}"
+            class="flex gap-2 items-center p-2 rounded
+            {{ request()->routeIs('notification') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
+                <img src="{{ asset('icons/notifications.png') }}" alt="">
                 <p>Notifications</p>
             </a>
-            <a href="{{ route('settings') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
-                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+            <a href="{{ route('settings') }}"
+            class="flex gap-2 items-center p-2 rounded
+            {{ request()->routeIs('settings') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
+                <img src="{{ asset('icons/Setting.png') }}" alt="">
                 <p>Settings</p>
             </a>
-            <a href="{{ route('support') }}" class="flex gap-2 items-center hover:bg-[#313235] p-2 rounded">
-                <img src="{{ asset('icons/dashboard.png') }}" alt="">
+            <a href="{{ route('support') }}"
+            class="flex gap-2 items-center p-2 rounded
+            {{ request()->routeIs('support') ? 'bg-[#313235]' : 'hover:bg-[#313235]' }}">
+                <img src="{{ asset('icons/question.png') }}" alt="">
                 <p>Support</p>
             </a>
+
         </div>
         <!-- Logout Button -->
         <a href="{{ route('logout') }}" class="fixed bottom-0 flex gap-2 items-center p-2 hover:bg-[#2a2b2e] rounded">

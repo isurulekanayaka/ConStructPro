@@ -47,6 +47,11 @@ Route::post('/password-update', [PasswordResetController::class, 'updatePassword
 Route::middleware(['auth', 'check.position:admin'])->group(function () {
     Route::get('/admin/dashboard', [DashboardController::class, 'admin'])->name('admin.dashboard');
 
+    Route::get('/projects', [ProjectController::class, 'index'])->name('projects');
+    Route::get('/project/add', [ProjectController::class, 'create'])->name('project.add');
+    Route::post('/project/add', [ProjectController::class, 'store'])->name('project.store');
+    Route::get('/project/view/{id}', [ProjectController::class, 'view'])->name('project.view');
+
     Route::get('/admin/invoices/{id}', [InvoiceController::class, 'index'])->name('invoices');
     Route::post('/admin/invoice', [InvoiceController::class, 'store'])->name('invoices.store');
 
@@ -107,10 +112,6 @@ Route::middleware(['auth', 'check.position:admin,quality_supervisor,suprvisor'])
     Route::get('/support', [SettingController::class, 'support'])->name('support');
     Route::get('/notification', [SettingController::class, 'notification'])->name('notification');
 
-    Route::get('/projects', [ProjectController::class, 'index'])->name('projects');
-    Route::get('/project/add', [ProjectController::class, 'create'])->name('project.add');
-    Route::post('/project/add', [ProjectController::class, 'store'])->name('project.store');
-    Route::get('/project/view/{id}', [ProjectController::class, 'view'])->name('project.view');
     Route::post('/projects/upload-expenses', [ProjectController::class, 'uploadExpenses'])->name('projects.upload_expenses');
 
     Route::get('/documents', [DocumentController::class, 'index'])->name('documents');

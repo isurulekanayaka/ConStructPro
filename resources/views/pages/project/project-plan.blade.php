@@ -80,7 +80,7 @@
                         </div>
                         <div>
                             <p class="text-lg">{{$member->f_name . ' ' . $member->l_name}}</p>
-                            <p class="">{{$member->user->position}}</p>
+                            <p class="">{{ucwords(str_replace('_', ' ', $member->user->position))}}</p>
                         </div>
                     </div>
                 </div>

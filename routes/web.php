@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DailyController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\WorkerController;
+use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\DocumentController;
@@ -26,9 +27,9 @@ use App\Http\Controllers\PasswordResetController;
 */
 
 Route::get('/', function () {
-    return redirect()->route('login');
-    // return view('layout.system-layout');
-});
+    // return redirect()->route('login');
+    return view('user.home');
+})->name('home');
 
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
@@ -44,6 +45,9 @@ Route::post('/password-update', [PasswordResetController::class, 'updatePassword
 // admin
 Route::middleware(['auth', 'check.position:admin'])->group(function () {
     Route::get('/admin/dashboard', [DashboardController::class, 'admin'])->name('admin.dashboard');
+
+    Route::get('/admin/invoices/{id}', [InvoiceController::class, 'index'])->name('invoices');
+
 });
 
 // quality_supervisor

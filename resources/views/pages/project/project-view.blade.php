@@ -19,7 +19,7 @@
 
     <div class="flex gap-8">
         <!-- Invoice Link -->
-        <a href="#"
+        <a href="{{ route('invoices', ['id'=>$project->id]) }}"
             class="flex items-center bg-black rounded-md px-4 gap-2 border h-fit py-2 text-white justify-center">
             <img class="w-4 h-4" src="{{ asset('icons/invoice.png') }}" alt="">
             <span>Invoice</span>
@@ -124,7 +124,6 @@
     </div>
 
 </div>
-
 
 <!-- Second Row: Documents, Project Expenses, Project Completion, Team Members -->
 <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mt-5">
@@ -349,7 +348,6 @@
         </div>
     </div>
 </div>
-
 
 <script>
     function viewimage(url) {

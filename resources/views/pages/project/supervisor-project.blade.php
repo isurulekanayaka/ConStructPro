@@ -90,7 +90,7 @@
         <p class="text-lg font-semibold text-green-500">Ongoing Projects</p>
     </div>
     <div class="w-2/3 flex gap-5 items-end justify-end">
-        <form method="GET" action="{{ route('projects') }}"
+        <form method="GET" action="{{ route('supervisor.projects') }}"
             class="flex items-center bg-transparent rounded-md px-4 gap-2 border h-fit py-1">
             @csrf
             <img class="w-5 h-5" src="{{ asset('icons/magnifier.svg') }}" alt="">
@@ -108,7 +108,7 @@
         $newSort = $currentSort === 'asc' ? 'desc' : 'asc';
         @endphp
 
-        <a href="{{ route('projects', array_merge(request()->all(), ['sort' => $newSort])) }}"
+        <a href="{{ route('supervisor.projects', array_merge(request()->all(), ['sort' => $newSort])) }}"
             class="flex items-center bg-transparent rounded-md px-4 gap-2 border h-fit py-1">
             <img class="w-5 h-5 rotate-{{ $currentSort === 'asc' ? '180' : '0' }}" src="{{ asset('icons/sort.png') }}"
                 alt="">
@@ -171,7 +171,7 @@
         <p class="text-lg font-semibold text-red-500">Overdue Projects</p>
     </div>
     <div class="w-2/3 flex gap-5 items-end justify-end">
-        <form method="GET" action="{{ route('projects') }}"
+        <form method="GET" action="{{ route('supervisor.projects') }}"
             class="flex items-center bg-transparent rounded-md px-4 gap-2 border h-fit py-1">
             @csrf
             <img class="w-5 h-5" src="{{ asset('icons/magnifier.svg') }}" alt="">
@@ -189,7 +189,7 @@
         $newSort = $currentSort === 'asc' ? 'desc' : 'asc';
         @endphp
 
-        <a href="{{ route('projects', array_merge(request()->all(), ['sort' => $newSort])) }}"
+        <a href="{{ route('supervisor.projects', array_merge(request()->all(), ['sort' => $newSort])) }}"
             class="flex items-center bg-transparent rounded-md px-4 gap-2 border h-fit py-1">
             <img class="w-5 h-5 rotate-{{ $currentSort === 'asc' ? '180' : '0' }}" src="{{ asset('icons/sort.png') }}"
                 alt="">

@@ -14,6 +14,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\QuantitationController;
 use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -48,39 +49,6 @@ Route::middleware(['auth', 'check.position:admin'])->group(function () {
 
     Route::get('/admin/invoices/{id}', [InvoiceController::class, 'index'])->name('invoices');
 
-});
-
-// quality_supervisor
-Route::middleware(['auth', 'check.position:admin,quality_supervisor'])->group(function () {
-    Route::get('/project/plan/{id}', [ProjectController::class, 'plan'])->name('project.plan');
-    Route::post('/projects/upload-estimate', [ProjectController::class, 'uploadEstimate'])->name('projects.upload_estimate');
-    Route::get('/qualitysupervisor/projects', [ProjectController::class, 'qualitySupervisor'])->name('qualitysupervisor.projects');
-    Route::get('/qualitysupervisor/project/view/{id}', [ProjectController::class, 'qualitySupervisorView'])->name('qualitysupervisor.project.view');
-
-    Route::get('/quality-supervisor/dashboard', [DashboardController::class, 'qualitySupervisor'])->name('quality_supervisor.dashboard');
-});
-
-// supervisor
-Route::middleware(['auth', 'check.position:admin,supervisor'])->group(function () {
-    Route::get('/supervisor/dashboard', [DashboardController::class, 'supervisor'])->name('supervisor.dashboard');
-
-    Route::get('/supervisor/projects', [ProjectController::class, 'supervisor'])->name('supervisor.projects');
-    Route::get('/supervisor/project/view/{id}', [ProjectController::class, 'supervisorView'])->name('supervisor.project.view');
-    Route::get('/supervisor/project/update/{id}', [ProjectController::class, 'supervisorUpdate'])->name('supervisor.project.update');
-    Route::post('/activity/add', [ProjectController::class, 'addActivity'])->name('new.activity.store');
-
-    Route::post('/workers/update-rates', [WorkerController::class, 'updateRates'])->name('workers.updateRates');
-
-    Route::post('/daily/update', [DailyController::class, 'update'])->name('daily.update');
-
-});
-
-Route::middleware(['auth', 'check.position:admin,quality_supervisor,suprvisor'])->group(function () {});
-
-Route::middleware(['auth'])->group(function () {
-
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
     Route::get('/employees', [EmployeeController::class, 'index'])->name('employees');
     Route::get('/employee/add', [EmployeeController::class, 'create'])->name('employee.add');
     Route::post('/employee/add', [EmployeeController::class, 'store'])->name('employee.store');
@@ -105,6 +73,38 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/equipment/delete/{id}', [EquipmentController::class, 'delete'])->name('equipment.delete');
     Route::get('/equipment/name', [EquipmentController::class, 'nameList'])->name('equipment.names');
     Route::get('/equipment/name/delete/{id}', [EquipmentController::class, 'nameDelete'])->name('equipment.name.delete');
+});
+
+// quality_supervisor
+Route::middleware(['auth', 'check.position:admin,quality_supervisor'])->group(function () {
+    Route::get('/project/plan/{id}', [ProjectController::class, 'plan'])->name('project.plan');
+    Route::post('/projects/upload-estimate', [ProjectController::class, 'uploadEstimate'])->name('projects.upload_estimate');
+    Route::get('/qualitysupervisor/projects', [ProjectController::class, 'qualitySupervisor'])->name('qualitysupervisor.projects');
+    Route::get('/qualitysupervisor/project/view/{id}', [ProjectController::class, 'qualitySupervisorView'])->name('qualitysupervisor.project.view');
+
+    Route::get('/quality-supervisor/dashboard', [DashboardController::class, 'qualitySupervisor'])->name('quality_supervisor.dashboard');
+});
+
+// supervisor
+Route::middleware(['auth', 'check.position:admin,supervisor'])->group(function () {
+    Route::get('/supervisor/dashboard', [DashboardController::class, 'supervisor'])->name('supervisor.dashboard');
+
+    Route::get('/supervisor/projects', [ProjectController::class, 'supervisor'])->name('supervisor.projects');
+    Route::get('/supervisor/project/view/{id}', [ProjectController::class, 'supervisorView'])->name('supervisor.project.view');
+    Route::get('/supervisor/project/update/{id}', [ProjectController::class, 'supervisorUpdate'])->name('supervisor.project.update');
+    Route::post('/activity/add', [ProjectController::class, 'addActivity'])->name('new.activity.store');
+
+    Route::post('/workers/update-rates', [WorkerController::class, 'updateRates'])->name('workers.updateRates');
+
+    Route::post('/daily/update', [DailyController::class, 'update'])->name('daily.update');
+});
+
+Route::middleware(['auth', 'check.position:admin,quality_supervisor,suprvisor'])->group(function () {
+
+    Route::get('/settings', [SettingController::class, 'index'])->name('settings');
+    Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
+    Route::get('/support', [SettingController::class, 'support'])->name('support');
+    Route::get('/notification', [SettingController::class, 'notification'])->name('notification');
 
     Route::get('/projects', [ProjectController::class, 'index'])->name('projects');
     Route::get('/project/add', [ProjectController::class, 'create'])->name('project.add');
@@ -121,11 +121,17 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('quantitation', [QuantitationController::class, 'index'])->name('quantitation');
     Route::get('/quantitation/view/{id}', [QuantitationController::class, 'view'])->name('quantitation.view');
+});
 
-    Route::get('/settings', [SettingController::class, 'index'])->name('settings');
-    Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
-    Route::get('/support', [SettingController::class, 'support'])->name('support');
-    Route::get('/notification', [SettingController::class, 'notification'])->name('notification');
+Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/user/dashboard', [UserController::class, 'index'])->name('user.dashboard');
+    Route::get('/user/project', [UserController::class, 'project'])->name('user.project');
+    Route::get('/user/project/view/{id}', [UserController::class, 'projectView'])->name('user.project.view');
+    Route::get('/user/support', [UserController::class, 'support'])->name('user.support');
+    Route::get('/user/setting', [UserController::class, 'setting'])->name('user.setting');
+    Route::get('/user/document', [UserController::class, 'document'])->name('user.document');
 
     // ajax
     Route::get('/clients/{id}', [ClientController::class, 'getClient']);

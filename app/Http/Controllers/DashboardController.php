@@ -20,6 +20,8 @@ class DashboardController extends Controller
                 return redirect()->route('quality_supervisor.dashboard');
             case 'supervisor':
                 return redirect()->route('supervisor.dashboard');
+            case 'client':
+                return redirect()->route('user.dashboard');
             default:
                 return redirect()->route('')->with('error', 'Unauthorized access');
         }

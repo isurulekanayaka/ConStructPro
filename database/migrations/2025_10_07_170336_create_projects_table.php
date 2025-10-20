@@ -24,6 +24,7 @@ return new class extends Migration
             $table->decimal('contract_value', 15, 2)->nullable();
             $table->decimal('estimated_value', 15, 2)->nullable();
             $table->decimal('actual_value', 15, 2)->nullable();
+            $table->decimal('paid', 15, 2)->nullable()->default(0);
             $table->timestamps();
         });
     }

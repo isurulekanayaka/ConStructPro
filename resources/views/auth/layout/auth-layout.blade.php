@@ -40,7 +40,7 @@
         </div>
         <div class="w-[70%] pt-8 pl-28 pr-12">
             <div class="flex w-full justify-between items-center">
-                <div><a href="">
+                <div><a href="{{ route('home') }}">
                         < Go to home</a>
                 </div>
                 <div class="flex gap-3 items-center">

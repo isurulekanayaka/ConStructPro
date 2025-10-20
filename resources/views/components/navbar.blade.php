@@ -2,9 +2,10 @@
     <div class="px-4 flex items-center">
         <div class="w-[70%] flex">
             <div>
-                <p class="font-semibold">Admin</p>
-                <p class="text-sm">Hi, Praveen Anthony!</p>
+                <p class="font-semibold">{{ ucwords(str_replace('_', ' ', auth()->user()->position)) }}</p>
+                <p class="text-sm">{{ ucwords(auth()->user()->employee->f_name . ' ' . auth()->user()->employee->l_name) }}</p>
             </div>
+
             <div class="flex bg-[#fcf4ef] rounded-3xl px-4 my-1 py-1 gap-2 ml-20">
                 <img class="w-5" src="{{ asset('icons/magnifier.svg') }}" alt="">
                 <input type="text" class="w-full bg-transparent outline-none placeholder:text-gray-400"
@@ -21,14 +22,14 @@
                             class="relative p-2 text-gray-600 hover:text-blue-600 hover:bg-gray-100 rounded-full transition">
                             <img src="{{ asset('icons/Chat.png') }}" alt="Chat" class="w-6 h-6">
                             <span
-                                class="absolute top-1 right-1 block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                                class="absolute top-1 right-1 block w-2 h-2 bg-green-500 rounded-full animate-pusel"></span>
                         </button>
 
                         <!-- Dropdown -->
                         <div id="chatDropdown"
                             class="hidden absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
                             <div class="px-4 py-2 bg-gray-100 font-semibold text-gray-700">Messages</div>
-                            <ul class="max-h-60 overflow-y-auto">
+                            {{-- <ul class="max-h-60 overflow-y-auto">
                                 <li class="p-3 hover:bg-gray-100 cursor-pointer">
                                     <p class="text-sm font-medium">John Doe</p>
                                     <p class="text-xs text-gray-500 truncate">Hey, are we still on for
@@ -47,7 +48,7 @@
 
                             <div class="px-4 py-2 text-center bg-gray-100">
                                 <a href="#" class="text-sm text-blue-600 hover:underline">View All</a>
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
 
@@ -72,17 +73,18 @@
 
                     <!-- Notification Bell -->
                     <div class="relative">
-                        <button id="notificationButton"
-                            class="relative p-2 text-gray-600 hover:text-blue-600 hover:bg-gray-100 rounded-full transition">
-                            <img src="{{ asset('icons/bell.png') }}" alt="Notifications" class="w-6 h-6">
-                            <span
-                                class="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-orange-500 rounded-full shadow">
-                                6
-                            </span>
-                        </button>
+                        <form action="{{ route('notification') }}">
+                            <button id="notificationButton" type="submit"
+                                class="relative p-2 text-gray-600 hover:text-blue-600 hover:bg-gray-100 rounded-full transition">
+                                <img src="{{ asset('icons/bell.png') }}" alt="Notifications" class="w-6 h-6">
+                                <span
+                                    class="absolute top-1 right-1 block w-2 h-2 bg-orange-500 rounded-full animate-pusel">
 
+                                </span>
+                            </button>
+                        </form>
                         <!-- Dropdown -->
-                        <div id="notificationDropdown"
+                        {{-- <div id="notificationDropdown"
                             class="hidden absolute right-0 mt-3 w-80 bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden z-50 animate-fade">
 
                             <div class="px-4 py-2 bg-gray-100 font-semibold text-gray-700">
@@ -116,7 +118,7 @@
                             <div class="px-4 py-2 text-center bg-gray-100">
                                 <a href="#" class="text-sm text-blue-600 hover:underline">View All</a>
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
 
                     <!-- Divider -->

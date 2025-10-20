@@ -7,13 +7,6 @@
         <p class="text-lg font-semibold">Projects</p>
         <p class="text-gray-500 text-sm">View and manage projects</p>
     </div>
-    <div>
-        <a href="{{ route('project.add') }}"
-            class="flex bg-orange-500  rounded-md px-4 gap-2 border h-fit py-2 text-white">
-            <img class="w-5 h-5" src="{{ asset('icons/Add User.png') }}" alt="">
-            Add New Project
-        </a>
-    </div>
 </div>
 
 <div class="mt-8 flex w-full">
@@ -61,6 +54,14 @@
     </thead>
     <tbody>
         @forelse($completes as $complete)
+        @php
+        $progress = $complete->activities;
+
+        $otherActualCont = $progress->count();
+        $otherActualprogess = $progress->sum('progress');
+
+        $progressValue = round($otherActualprogess / $otherActualCont, 2);
+        @endphp
         <tr class="border-b hover:bg-gray-50">
 
             <!-- Full Name -->
@@ -69,6 +70,10 @@
             <td class="px-4 py-2"> {{ optional($complete->members->first())->l_name ?? '-' }} </td>
             <td class="px-4 py-2"> {{ $complete->start_date }} </td>
             <td class="px-4 py-2"> {{ $complete->finish_date }} </td>
+            <td class="px-4 py-2">
+                <progress value="{{$progressValue}}" max="100" class="w-32 h-2"></progress>
+                {{number_format($progressValue,2)}}%
+            </td>
             <!-- Action -->
             <td class="px-4 py-2 text-center">
                 <a href="{{ route('supervisor.project.view', ['id'=>$complete->id]) }}"
@@ -131,8 +136,7 @@
     <tbody>
         @forelse($ongoing as $ongoing)
         @php
-        $progress = $ongoing->activities
-        ->whereNotIn('activity', ['Equipment', 'Labors']);
+        $progress = $ongoing->activities;
 
         $otherActualCont = $progress->count();
         $otherActualprogess = $progress->sum('progress');
@@ -211,6 +215,14 @@
     </thead>
     <tbody>
         @forelse($overdue as $overdue)
+        @php
+        $progress = $overdue->activities;
+
+        $otherActualCont = $progress->count();
+        $otherActualprogess = $progress->sum('progress');
+
+        $progressValue = round($otherActualprogess / $otherActualCont, 2);
+        @endphp
         <tr class="border-b hover:bg-gray-50">
             <!-- Profile -->
             <td class="px-4 py-2"> {{ $overdue->project_name }} </td>
@@ -219,7 +231,8 @@
             <td class="px-4 py-2"> {{ $overdue->start_date }} </td>
             <td class="px-4 py-2"> {{ $overdue->finish_date }} </td>
             <td class="px-4 py-2">
-                <progress value="50" max="100" class="w-32 h-2"></progress> 50%
+                <progress value="{{$progressValue}}" max="100" class="w-32 h-2"></progress>
+                {{number_format($progressValue,2)}}%
             </td>
             <!-- Action -->
             <td class="px-4 py-2 text-center">

@@ -124,8 +124,7 @@
     <tbody>
         @forelse($ongoing as $ongoing)
         @php
-        $progress = $ongoing->activities
-        ->whereNotIn('activity', ['Equipment', 'Labors']);
+        $progress = $ongoing->activities;
 
         $otherActualCont = $progress->count();
         $otherActualprogess = $progress->sum('progress');

@@ -361,6 +361,194 @@
             <p class="text-lg">Completed Projects</p>
         </div>
     </div>
+    <div class="flex container mx-auto">
+        <img src="{{ asset('images/image 17.png') }}" alt="" class="w-1/3">
+        <img src="{{ asset('images/image 18.png') }}" alt="" class="w-1/3">
+        <img src="{{ asset('images/image 19.png') }}" alt="" class="w-1/3">
+    </div>
+    <div class="flex container mx-auto justify-between bg-[#1E2023] h-28 items-center px-5">
+        <div class="flex gap-8">
+            <p class="w-1 h-1 bg-orange-500"></p>
+            <p class="w-1 h-1 bg-white"></p>
+            <p class="w-1 h-1 bg-white"></p>
+            <p class="w-1 h-1 bg-white"></p>
+        </div>
+        <div>
+            <button class="flex py-1 pl-4 pr-2 bg-orange-500 text-white w-fit font-semibold gap-14 items-center">
+                <p>VIEW ALL PROJECTS</p>
+                <img src="{{ asset('icons/arrow1.png') }}" alt="" class="w-8 h-8">
+            </button>
+        </div>
+    </div>
+
+    <section class="py-16 bg-white text-black">
+        <div class="container mx-auto px-6 space-y-10">
+
+            <!-- Header -->
+            <div class="text-center space-y-4 max-w-2xl mx-auto">
+                <h3 class="text-3xl font-bold text-gray-800">Articles & Blog Posts</h3>
+                <p class="text-gray-600">
+                    Bring to the table win-win survival strategies to ensure proactive domination.
+                    At the end of the day, going forward, a new normal that has evolved from generation.
+                </p>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+                <!-- Blog Card 1 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow hover:shadow-lg transition-all duration-300">
+                    <img src="{{ asset('images/image 21.png') }}" alt="Home Improvements"
+                        class="w-full h-56 object-cover">
+                    <div class="p-6 space-y-3">
+                        <p
+                            class="text-lg font-semibold text-gray-800 hover:text-orange-500 cursor-pointer transition-colors">
+                            Home Improvements that will save you money this winter
+                        </p>
+                        <p class="text-gray-600 text-sm">
+                            Upgrade insulation, seal windows, and install smart thermostats to reduce heating costs
+                            and improve comfort throughout the winter season.
+                        </p>
+                        <a href="#" class="inline-block text-orange-500 font-medium hover:underline">Read More →</a>
+                    </div>
+                </div>
+
+                <!-- Blog Card 2 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow hover:shadow-lg transition-all duration-300">
+                    <img src="{{ asset('images/image 22.png') }}" alt="Renovations" class="w-full h-56 object-cover">
+                    <div class="p-6 space-y-3">
+                        <p
+                            class="text-lg font-semibold text-gray-800 hover:text-orange-500 cursor-pointer transition-colors">
+                            Home renovations with no fuss
+                        </p>
+                        <p class="text-gray-600 text-sm">
+                            Simplify your renovation with budget-friendly updates, minimal disruption,
+                            and quick improvements that boost comfort, functionality, and home value instantly.
+                        </p>
+                        <a href="#" class="inline-block text-orange-500 font-medium hover:underline">Read More →</a>
+                    </div>
+                </div>
+
+                <!-- Blog Card 3 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow hover:shadow-lg transition-all duration-300">
+                    <img src="{{ asset('images/image 23.png') }}" alt="Aviation Construction"
+                        class="w-full h-56 object-cover">
+                    <div class="p-6 space-y-3">
+                        <p
+                            class="text-lg font-semibold text-gray-800 hover:text-orange-500 cursor-pointer transition-colors">
+                            Aviation construction reaching new heights
+                        </p>
+                        <p class="text-gray-600 text-sm">
+                            Innovative technologies and sustainable designs are propelling aviation construction
+                            forward,
+                            enhancing safety, efficiency, and environmental responsibility across the globe.
+                        </p>
+                        <a href="#" class="inline-block text-orange-500 font-medium hover:underline">Read More →</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="bg-[#1f2124] text-white">
+        <div class="container mx-auto px-6 pt-12 space-y-12">
+
+            <!-- CTA Section -->
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="lg:w-1/2 flex flex-col gap-5 text-center lg:text-left">
+                    <h2 class="text-3xl font-semibold">Ready To Work Together?</h2>
+                    <p class="text-gray-300">
+                        Whether you have a project in mind and you’re looking for a reliable construction partner or
+                        you’re looking to take the next step in your career, we want to hear from you!
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                        <button
+                            class="flex items-center justify-between gap-4 bg-orange-500 hover:bg-orange-600 text-white font-semibold pl-6 pr-2 py-2 transition-all">
+                            <span>SEE IT IN ACTION</span>
+                            <img src="{{ asset('icons/arrow1.png') }}" alt="arrow" class="w-6 h-6">
+                        </button>
+
+                        <button
+                            class="flex items-center justify-between gap-4 bg-white hover:bg-gray-200 text-black font-semibold pl-6 pr-2 py-2 transition-all">
+                            <span>CONTACT US</span>
+                            <img src="{{ asset('icons/arrow1.png') }}" alt="arrow" class="w-6 h-6">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2">
+                    <img src="{{ asset('images/footer.png') }}" alt="Construction"
+                        class="w-full h-[300px] object-cover rounded-lg">
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-gray-700"></div>
+
+            <!-- Footer Bottom Section -->
+            <div class="flex flex-col md:flex-row justify-between gap-10">
+                <!-- Logo + Socials -->
+                <div class="flex flex-col items-center md:items-start gap-4">
+                    <img src="{{ asset('icons/logo.png') }}" alt="Logo" class="w-32">
+                    <div class="flex gap-4">
+                        <img src="{{ asset('icons/facebook.png') }}" alt="Facebook"
+                            class="w-6 h-6 cursor-pointer hover:opacity-80">
+                        <img src="{{ asset('icons/instagram.png') }}" alt="Instagram"
+                            class="w-6 h-6 cursor-pointer hover:opacity-80">
+                        <img src="{{ asset('icons/linkedin.png') }}" alt="LinkedIn"
+                            class="w-6 h-6 cursor-pointer hover:opacity-80">
+                        <img src="{{ asset('icons/x.png') }}" alt="X (Twitter)"
+                            class="w-6 h-6 cursor-pointer hover:opacity-80">
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="flex flex-col gap-4">
+                    <h3 class="text-lg font-semibold text-orange-500">Contact Details</h3>
+
+                    <div class="flex items-start gap-3">
+                        <img src="{{ asset('icons/Icons (1).png') }}" alt="Location" class="w-5 h-5 mt-1">
+                        <span>No. 447, Peradeniya Road, Kandy, SL</span>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <img src="{{ asset('icons/Icons.png') }}" alt="Email" class="w-5 h-5 mt-1">
+                        <span>constructpro@gmail.com</span>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <img src="{{ asset('icons/Phone (1).png') }}" alt="Phone" class="w-5 h-5 mt-1">
+                        <span>+94 77 134 7137 | +94 78 198 6021</span>
+                    </div>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="flex flex-col gap-4 w-full md:w-1/3">
+                    <h3 class="text-lg font-semibold text-orange-500">Newsletter</h3>
+                    <p class="text-gray-300 text-sm">
+                        Subscribe to receive the latest news from us — we make sure not to spam your inbox.
+                    </p>
+                    <form class="flex gap-2">
+                        <input type="email" placeholder="Your Email Address"
+                            class="w-full px-4 py-2 rounded-full text-black bg-white focus:outline-none focus:ring-2 focus:ring-orange-500"
+                            required>
+                        <button type="submit"
+                            class="bg-orange-500 hover:bg-orange-600 px-5 py-2 rounded-full font-semibold transition-all">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-gray-700 pt-6 text-center text-sm text-gray-400">
+                © {{ date('Y') }} ConstructPro. All rights reserved.
+            </div>
+        </div>
+    </footer>
 
 </body>
 

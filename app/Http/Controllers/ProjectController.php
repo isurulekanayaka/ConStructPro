@@ -109,7 +109,7 @@ class ProjectController extends Controller
         ));
     }
 
-        public function qualitySupervisor(Request $request)
+    public function qualitySupervisor(Request $request)
     {
         $searchComplete = $request->input('complete_search');
         $searchOngoing  = $request->input('ongoing_search');
@@ -261,6 +261,9 @@ class ProjectController extends Controller
     {
         // Find the project by ID or throw 404
         $project = Project::with('activities')->findOrFail($id);
+        $members = User::where('position', 'supervisor')
+            ->orWhere('position', 'quality_supervisor')
+            ->get();
 
         // Calculate total actual_price for different categories
         $equipmentTotal = $project->activities
@@ -288,8 +291,34 @@ class ProjectController extends Controller
             'equipmentTotal',
             'laborsTotal',
             'otherTotal',
-            'progress'
+            'progress',
+            'members'
         ));
+    }
+
+    public function memberUpdate(Request $request, $id)
+    {
+        $project = Project::findOrFail($id);
+
+        // Selected members from form (employee IDs)
+        $newMembers = $request->members ?? [];
+
+        // Existing members in DB (employee IDs)
+        $oldMembers = $project->members()->pluck('employee_id')->toArray();
+
+        // Sort both arrays for clean comparison
+        sort($newMembers);
+        sort($oldMembers);
+
+        // If nothing changed, do not update DB
+        if ($newMembers == $oldMembers) {
+            return back()->with('info', 'No changes detected.');
+        }
+
+        // Sync new member list
+        $project->members()->sync($newMembers);
+
+        return back()->with('success', 'Team members updated successfully!');
     }
 
     public function supervisorView($id)

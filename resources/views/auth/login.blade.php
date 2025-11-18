@@ -43,7 +43,7 @@
             Sign in
         </button>
     </form>
-    <div class="flex items-center gap-2 mt-10">
+    {{-- <div class="flex items-center gap-2 mt-10">
         <p>Or sign in using:</p>
         <hr class="flex-grow border-gray-300">
     </div>
@@ -52,7 +52,7 @@
             href=""><img src="{{ asset('icons/fb.png') }}" alt="">Facebook</a>
         <a class="gap-2 px-3 py-1 shadow-lg rounded-lg flex border border-transparent hover:border-gray-100"
             href=""><img src="{{ asset('icons/Google.png') }}" alt="">Google</a>
-    </div>
+    </div> --}}
 
 </div>
 

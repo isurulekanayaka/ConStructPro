@@ -261,7 +261,9 @@
 
     <!-- Team Members Card -->
     <div class="bg-[#1E2023] rounded-lg shadow-sm p-6 h-fit">
-        <div class="flex justify-between items-center mb-4">
+        <div class="flex justify-end -mt-2"> <button class="text-white border px-2 rounded-lg"
+                onclick="openEditMember()">Edit</button></div>
+        <div class="flex justify-between items-center mb-2">
             <h2 class="text-lg font-semibold text-white">Team Members</h2>
             <span class="text-sm text-gray-100">{{ $project->members->count() }} members</span>
         </div>
@@ -348,6 +350,61 @@
         </div>
     </div>
 </div>
+
+<div id="teamMember" class="fixed inset-0 hidden bg-black/40 backdrop-blur-sm flex items-center justify-center z-50">
+    <div class="relative bg-white w-[95%] max-w-xl max-h-screen overflow-y-auto rounded-xl shadow-lg p-6 mt-10 mb-10">
+
+        <div class="flex justify-center items-center mb-6">
+            <h2 class="text-2xl font-bold text-slate-800">Team Members</h2>
+        </div>
+
+        <form action="{{ route('project.update', ['id'=>$project->id]) }}" method="POST">
+            @csrf
+            @forelse ($members as $member)
+            <label
+                class="flex items-center gap-4 p-4 mb-3 bg-slate-50 rounded-xl border border-slate-200 hover:bg-slate-100 transition">
+
+                <!-- Checkbox -->
+                <input type="checkbox" name="members[]" value="{{ $member->employee->id }}"
+                    class="w-5 h-5 rounded border-gray-300 focus:ring-blue-500"
+                    @if($project->members->contains($member->employee->id)) checked @endif
+                >
+
+                <!-- Member Info -->
+                <div class="flex flex-col">
+                    <span class="font-semibold text-slate-800 text-lg">
+                        {{ $member->employee->f_name }} {{ $member->employee->l_name }}
+                    </span>
+
+                    <span class="text-sm text-slate-500">
+                        {{ ucwords(str_replace('_', ' ', $member->position)) }}
+                    </span>
+
+                </div>
+            </label>
+            @empty
+            <p class="text-gray-500 text-center py-4">No members found.</p>
+            @endforelse
+            <div class="flex justify-end gap-5 mt-5">
+                <button type="button" onclick="closeEditMember()"
+                    class="flex items-center bg-black rounded-md px-4 gap-2 border h-fit py-2 text-white justify-center">Cancel</button>
+                <button type="submit"
+                    class="flex items-center bg-orange-500 rounded-md px-4 gap-2 border h-fit py-2 text-white justify-center">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openEditMember(){
+        document.getElementById("teamMember").classList.remove("hidden");
+        document.getElementById("teamMember").classList.add("flex");
+    }
+    function closeEditMember(){
+        document.getElementById("teamMember").classList.remove("flex");
+        document.getElementById("teamMember").classList.add("hidden");
+    }
+</script>
 
 <script>
     function viewimage(url) {

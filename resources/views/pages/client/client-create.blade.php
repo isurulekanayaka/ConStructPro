@@ -23,7 +23,7 @@
 
         <div class="w-[80%] px-10 space-y-6">
             <!-- Row 1: First + Last Name -->
-            <div class="w-full bg-pink-200 px-2 py-1 font-semibold">General Information</div>
+            <div class="w-full bg-orange-200 px-2 py-1 font-semibold">General Information</div>
             <div class="flex w-full gap-10">
                 <div class="flex flex-col w-1/2 gap-2">
                     <label for="nic_no">National Identity Card No.</label>
@@ -94,7 +94,7 @@
             </div>
 
             <!-- Row 6: Documents -->
-            <div class="w-full bg-pink-200 px-2 py-1 font-semibold">Documents & Attachments</div>
+            <div class="w-full bg-orange-200 px-2 py-1 font-semibold">Documents & Attachments</div>
             <div class="flex w-full gap-10">
                 <div class="flex flex-col w-1/2 gap-2">
                     <label for="nic_img">National Identity Card</label>

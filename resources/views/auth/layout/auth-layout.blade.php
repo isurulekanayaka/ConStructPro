@@ -44,8 +44,8 @@
                         < Go to home</a>
                 </div>
                 <div class="flex gap-3 items-center">
-                    <a href="">Don’t have an account?</a>
-                    <button class="border border-orange-500 text-orange-500 rounded-lg px-3 py-1">Get started</button>
+                    <p>Don’t have an account?</p>
+                    <a href="{{ route('register') }}" class="border border-orange-500 text-orange-500 rounded-lg px-3 py-1">Get started</a>
                 </div>
             </div>
             @yield('auth-layout')

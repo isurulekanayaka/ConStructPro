@@ -35,6 +35,8 @@ Route::get('/', function () {
 
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+Route::get('/register', [AuthController::class, 'register'])->name('register');
+Route::post('/register', [AuthController::class, 'create'])->name('register.create');
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/forgot-password', [PasswordResetController::class, 'showForgotForm'])->name('password.request');
@@ -52,6 +54,7 @@ Route::middleware(['auth', 'check.position:admin'])->group(function () {
     Route::get('/project/add', [ProjectController::class, 'create'])->name('project.add');
     Route::post('/project/add', [ProjectController::class, 'store'])->name('project.store');
     Route::get('/project/view/{id}', [ProjectController::class, 'view'])->name('project.view');
+    Route::post('/project/view/{id}', [ProjectController::class, 'memberUpdate'])->name('project.update');
 
     Route::get('/admin/invoices/{id}', [InvoiceController::class, 'index'])->name('invoices');
     Route::post('/admin/invoice', [InvoiceController::class, 'store'])->name('invoices.store');

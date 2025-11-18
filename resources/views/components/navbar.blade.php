@@ -13,7 +13,7 @@
             </div>
         </div>
         <div class="w-[30%]">
-            <div class="flex justify-between bg-white">
+            <div class="flex justify-end bg-white">
                 <div class="flex items-center gap-4 px-4">
                     <!-- Chat Icon with Dropdown -->
                     <div class="relative inline-block text-left">
@@ -132,12 +132,12 @@
 
 
                 <!-- User Profile -->
-                <div
+                {{-- <div
                     class="flex items-center gap-2 pl-1 pr-1 py-1 border border-gray-300 rounded-full hover:shadow-md transition cursor-pointer">
                     <img src="{{ asset('icons/Menu.png') }}" alt="Menu" class="w-6 h-6 opacity-70 hover:opacity-100">
                     <img src="{{ asset('images/default.png') }}" alt="Profile"
                         class="w-8 h-8 rounded-full border border-gray-200">
-                </div>
+                </div> --}}
             </div>
 
             <script>
